@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="site-shell.js?v=back-navigation-1"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sample Bag | CHIC WINGS</title>
+  <link rel="icon" href="assets/brand/favicon.svg">
+  <link rel="stylesheet" href="chantelle.css?v=snap-exact-1">
+  <link rel="stylesheet" href="atelier.css?v=v1-polish-2">
+</head>
+<body>
+<div id="cw-header"></div>
+
+<main>
+  <section class="page-hero">
+    <nav class="breadcrumb">
+      <a href="chantelle.html" data-en="Home" data-zh="首页">Home</a><span>/</span>
+      <span data-en="Sample Bag" data-zh="样衣购物袋">Sample Bag</span>
+    </nav>
+    <h1 data-en="Your sample bag" data-zh="您的样衣购物袋">Your sample bag</h1>
+    <p data-en="Review selected sample styles, colors and sizes before checkout or converting to a bulk inquiry." data-zh="确认所选样衣款式、颜色与尺码，可在线直接支付打样费或转为大货询盘。">Review selected sample styles, colors and sizes before checkout or converting to a bulk inquiry.</p>
+  </section>
+
+  <section class="block" id="cart-page-root"></section>
+</main>
+
+<div id="cw-footer"></div>
+
+<script src="site-data.js?v=verified-info-1"></script>
+<script>
+  function renderCartPage() {
+    const lang = CW.getLang();
+    const cart = CW.getCart();
+    const root = document.getElementById('cart-page-root');
+
+    if (!cart.length) {
+      root.innerHTML = `
+        <div class="panel-card" style="max-width:620px;margin:0 auto;text-align:center;padding:56px 24px">
+          <h2 style="font-size:36px">${lang === 'zh' ? '购物袋暂无样衣' : 'Your sample bag is empty'}</h2>
+          <p style="color:var(--ink-muted);margin:12px 0 24px">${lang === 'zh' ? '前往产品中心挑选款式，支持 7–10 天快速发样。' : 'Explore our 7 intimate apparel categories to add fit samples to your bag.'}</p>
+          <a class="btn-primary" href="catalog.html">${lang === 'zh' ? '浏览产品中心' : 'Explore Catalog'}</a>
+        </div>
+      `;
+      return;
+    }
+
+    let subtotal = 0;
+    const rows = cart.map(item => {
+      const p = CW_DATA.products.find(x => x.id === item.productId);
+      if (!p) return '';
+      subtotal += p.samplePrice * item.qty;
+      const name = lang === 'zh' ? p.nameZh : p.nameEn;
+      return `
+        <div class="bag-line" style="display:grid;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)">
+          <div class="bag-line-image" style="background:var(--card);display:flex;align-items:center;justify-content:center;padding:8px">
+            <img src="${p.images[0]}" alt="${name}" style="width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply">
+          </div>
+          <div>
+            <div style="font-size:11px;letter-spacing:.1em;color:var(--ink-soft)">${p.sku}</div>
+            <h3 style="font-family:var(--serif);font-size:24px;margin-top:4px"><a href="product.html?id=${p.id}" style="text-decoration:none">${name}</a></h3>
+            <p style="font-size:13.5px;color:var(--ink-muted);margin-top:4px">${lang === 'zh' ? '颜色' : 'Color'}: ${item.color} · ${lang === 'zh' ? '尺码' : 'Size'}: ${item.size}</p>
+            <div style="display:flex;align-items:center;gap:16px;margin-top:12px">
+              <div class="qty-box">
+                <button type="button" data-qty-minus="${item.key}">−</button>
+                <span>${item.qty}</span>
+                <button type="button" data-qty-plus="${item.key}">+</button>
+              </div>
+              <button type="button" class="remove-btn" data-remove-key="${item.key}">${lang === 'zh' ? '移除' : 'Remove'}</button>
+            </div>
+          </div>
+          <div style="text-align:right">
+            <strong style="font-family:var(--serif);font-size:24px">$${p.samplePrice * item.qty}</strong>
+            <div style="font-size:12px;color:var(--ink-soft)">$${p.samplePrice} / pc</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+
+    root.innerHTML = `
+      <div class="buyer-columns" style="--buyer-columns:1.35fr 0.65fr;gap:clamp(28px,4vw,56px);align-items:start">
+        <div>
+          <div style="border-top:1px solid var(--line)">${rows}</div>
+          <div style="margin-top:20px">
+            <a class="text-link" href="catalog.html">← ${lang === 'zh' ? '继续挑选款式' : 'Continue browsing catalog'}</a>
+          </div>
+        </div>
+        <div class="panel-card" style="position:sticky;top:124px">
+          <h3 style="font-family:var(--serif);font-size:28px;margin-bottom:18px">${lang === 'zh' ? '订单汇总' : 'Order Summary'}</h3>
+          <div style="display:grid;gap:12px;font-size:14.5px;padding-bottom:16px;border-bottom:1px solid var(--line)">
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--ink-muted)">${lang === 'zh' ? '样衣小计' : 'Sample Subtotal'}</span><strong>$${subtotal}</strong></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--ink-muted)">${lang === 'zh' ? '国际运费' : 'Freight'}</span><strong>${lang === 'zh' ? '另行报价' : 'To be quoted'}</strong></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 22px">
+            <span style="font-size:13px;letter-spacing:.08em;text-transform:uppercase">${lang === 'zh' ? '预估合计' : 'Estimated Total'}</span>
+            <strong style="font-family:var(--serif);font-size:32px">$${subtotal}</strong>
+          </div>
+          <p style="font-size:12.5px;color:var(--ink-soft);margin-bottom:18px">${lang === 'zh' ? '样衣价格仅供展示，最终价格及运费由业务团队确认。' : 'Sample prices are illustrative. Final pricing and freight are subject to quotation.'}</p>
+          <a class="btn-primary" href="checkout.html" style="width:100%">${lang === 'zh' ? '前往结算与支付' : 'Proceed to Checkout'}</a>
+        </div>
+      </div>
+    `;
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderCartPage);
+  else renderCartPage();
+  window.addEventListener('cw:cartchange', renderCartPage);
+  window.addEventListener('cw:langchange', renderCartPage);
+</script>
+<script src="atelier-motion.js?v=v1-polish-1" defer></script>
+</body>
+</html>

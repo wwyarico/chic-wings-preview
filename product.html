@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="site-shell.js?v=back-navigation-1"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Style Detail | CHIC WINGS</title>
+  <link rel="icon" href="assets/brand/favicon.svg">
+  <link rel="stylesheet" href="chantelle.css?v=snap-exact-1">
+  <link rel="stylesheet" href="atelier.css?v=v1-polish-2">
+</head>
+<body>
+<div id="cw-header">
+  <header class="site-header">
+    <div class="mast">
+      <div class="mast-left"><a class="brand" href="chantelle.html"><img class="wing" src="assets/brand/wing.svg" alt=""><img class="wordmark" src="assets/chic-wings.png" alt="CHIC WINGS"></a></div>
+      <div class="mast-actions"><a class="util-btn" href="catalog.html">Catalog</a><a class="util-btn" href="account.html">Sign In</a><a class="util-btn" href="cart.html">Bag</a></div>
+    </div>
+  </header>
+</div>
+
+<main>
+  <div style="padding:20px clamp(20px,4vw,72px) 0">
+    <nav class="breadcrumb" id="pdp-breadcrumb">
+      <a href="chantelle.html">Home</a><span>/</span><a href="catalog.html">Catalog</a><span>/</span><span>CW-2601GLB</span>
+    </nav>
+  </div>
+
+  <!-- Ossou-inspired Editorial 2-Column Product Detail -->
+  <section class="pdp-grid" id="pdp-root">
+    <!-- Static-first fallback content immediately upgraded by JS for any ?id= -->
+    <div class="pdp-editorial-stack">
+      <div class="pdp-stack-item"><img src="assets/products/garnet-front.webp" alt="Garnet Lace Bodysuit"></div>
+    </div>
+    <div class="pdp-info">
+      <div class="pdp-sku">CW-2601GLB · Lingerie</div>
+      <h1>Garnet Lace Bodysuit</h1>
+      <div class="pdp-price-row"><span class="pdp-price">$38 <small>/ illustrative sample price</small></span><span class="pdp-moq-note">Minimum per colour: China 1,000 · Bangladesh 3,000</span></div>
+      <p class="pdp-desc">Engineered with scalloped French-inspired floral lace, crisscrossing satin-finish back straps and a reinforced waist band.</p>
+    </div>
+  </section>
+
+  <!-- Related Styles -->
+  <section class="block block-alt">
+    <div class="section-title">
+      <p class="tag" data-en="Complete the Assortment" data-zh="搭配推荐">Complete the Assortment</p>
+      <h2 style="margin-top:8px" data-en="You may also consider" data-zh="相关推荐款式">You may also consider</h2>
+    </div>
+    <div class="cards" id="pdp-related"></div>
+  </section>
+</main>
+
+<!-- Size Guide Modal -->
+<div class="cw-modal" id="size-modal" aria-hidden="true">
+  <div class="cw-modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h3 style="font-family:var(--serif);font-size:28px" data-en="International Size & Grading Guide" data-zh="国际尺码与放码参考表">International Size &amp; Grading Guide</h3>
+      <button type="button" class="icon-close" id="close-size-modal">×</button>
+    </div>
+    <p style="font-size:13.5px;color:var(--ink-muted);margin-bottom:16px" data-en="Standard EU / US / UK intimate apparel grading. Custom brand fit specs supported for all bulk OEM/ODM orders." data-zh="标准欧美内衣放码参考，大货 OEM/ODM 订单均支持按客户专属尺寸表定制放码。">Standard EU / US / UK intimate apparel grading. Custom brand fit specs supported for all bulk OEM/ODM orders.</p>
+    
+  </div>
+</div>
+
+<!-- Lightbox Zoom Modal -->
+<div class="cw-modal" id="zoom-modal" aria-hidden="true">
+  <div class="cw-modal-box" style="max-width:860px;padding:16px;text-align:center;background:var(--card)">
+    <div style="text-align:right"><button type="button" class="icon-close" id="close-zoom-modal">×</button></div>
+    <img id="zoom-img" src="" alt="" style="max-height:74dvh;margin:0 auto;object-fit:contain;mix-blend-mode:multiply">
+  </div>
+</div>
+
+<div id="cw-footer"></div>
+
+<script src="site-data.js?v=verified-info-1"></script>
+<script>
+  let currentProduct = null;
+  let selectedColorIdx = 0;
+  let selectedSize = '';
+  let sampleQty = 1;
+
+  function loadProduct() {
+    if (!window.CW_DATA) return;
+    let id = 'garnet-lace-bodysuit';
+    try {
+      const sp = new URLSearchParams(location.search);
+      if (sp.get('id')) id = sp.get('id');
+    } catch {}
+    currentProduct = CW_DATA.products.find(p => p.id === id) || CW_DATA.products[0];
+    selectedColorIdx = 0;
+    selectedSize = currentProduct.sizes[1] || currentProduct.sizes[0] || 'M';
+    sampleQty = 1;
+    renderPDP();
+  }
+
+  function renderPDP() {
+    if (!currentProduct || !window.CW) return;
+    const p = currentProduct;
+    const lang = CW.getLang();
+    const cat = CW_DATA.categories.find(c => c.id === p.category);
+    const sub = cat && cat.subs ? cat.subs.find(s => s.id === p.sub) : null;
+    const name = lang === 'zh' ? p.nameZh : p.nameEn;
+    const desc = lang === 'zh' ? p.descZh : p.descEn;
+    const fabric = lang === 'zh' ? p.fabricZh : p.fabricEn;
+    const colorObj = p.colors[selectedColorIdx] || p.colors[0];
+    const colorLabel = lang === 'zh' ? colorObj.nameZh : colorObj.nameEn;
+    const wished = CW.getWishlist().includes(p.id);
+
+    
+
+
+
+
+    document.title = `${name} (${p.sku}) | CHIC WINGS`;
+    document.getElementById('pdp-breadcrumb').innerHTML = `
+      <a href="chantelle.html">${lang === 'zh' ? '首页' : 'Home'}</a><span>/</span>
+      <a href="catalog.html">${lang === 'zh' ? '产品中心' : 'Catalog'}</a><span>/</span>
+      <a href="catalog.html?category=${p.category}">${cat ? (lang === 'zh' ? cat.zh : cat.en) : p.category}</a>
+      ${sub ? `<span>/</span><a href="catalog.html?category=${p.category}&sub=${sub.id}">${lang === 'zh' ? sub.zh : sub.en}</a>` : ''}
+      <span>/</span><span>${p.sku}</span>
+    `;
+
+    const previousGallery = document.getElementById('pdp-photos');
+    const photoIndex = previousGallery?.clientWidth ? Math.round(previousGallery.scrollLeft / previousGallery.clientWidth) : 0;
+    const galleryHTML = p.images.map((src, idx) => {
+      const isCover = src.includes('campaign') || src.includes('film');
+      return `
+        <div class="pdp-stack-item" data-zoom-src="${src}" title="${lang === 'zh' ? '点击放大细节' : 'Click to zoom'}">
+          <img class="${isCover ? 'cover-img' : ''}" src="${src}" alt="${name} view ${idx + 1}">
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('pdp-root').innerHTML = `
+      <div class="pdp-media">
+        <div class="pdp-editorial-stack" id="pdp-photos" role="region" aria-label="${lang === 'zh' ? '商品展示图' : 'Product photos'}" tabindex="0">${galleryHTML}</div>
+        ${p.images.length > 1 ? `<span class="photo-count" id="pdp-photo-count">${photoIndex + 1} / ${p.images.length}</span>` : ''}
+      </div>
+
+      <div class="pdp-info">
+        <div class="pdp-sku">${p.sku} · ${cat ? (lang === 'zh' ? cat.zh : cat.en) : ''}${sub ? ' / ' + (lang === 'zh' ? sub.zh : sub.en) : ''}</div>
+        <h1>${name}</h1>
+        <div class="pdp-price-row">
+          <span class="pdp-price">$${p.samplePrice} <small style="font-size:13px;font-weight:400;color:var(--ink-soft)">/ ${lang === 'zh' ? '样衣参考价，待报价确认' : 'sample · illustrative price'}</small></span>
+          <span class="pdp-moq-note">${lang === 'zh' ? `每色起订：中国 ${p.moqChina.toLocaleString()} 件 · 孟加拉 ${p.moqBD.toLocaleString()} 件` : `Minimum per colour: China ${p.moqChina.toLocaleString()} · BD ${p.moqBD.toLocaleString()}`}</span>
+        </div>
+
+        
+
+        <p class="pdp-desc">${desc}</p>
+        <p class="pdp-moq-note">${lang === 'zh' ? '款式参数为展示资料，请在打样前确认成分、尺码、产地与报价。' : 'Preview specifications. Confirm composition, sizing, origin and price before sampling.'}</p>
+
+        <div class="pdp-option-block">
+          <div class="pdp-option-label">
+            <span>${lang === 'zh' ? '颜色选择' : 'Color'}</span>
+            <span style="font-weight:400;color:var(--ink-muted)">${colorLabel}</span>
+          </div>
+          <div class="pdp-swatches">
+            ${p.colors.map((c, idx) => `
+              <button type="button" class="pdp-swatch-btn ${idx === selectedColorIdx ? 'active' : ''}" data-color-idx="${idx}" title="${lang === 'zh' ? c.nameZh : c.nameEn}">
+                <span style="background:${c.hex}"></span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="pdp-option-block">
+          <div class="pdp-option-label">
+            <span>${lang === 'zh' ? '样衣尺码' : 'Sample Size'}</span>
+            <button type="button" id="open-size-modal" style="background:none;border:0;font-size:11.5px;text-decoration:underline;color:var(--forest);text-transform:none;letter-spacing:0">${lang === 'zh' ? '查看尺码对照表' : 'Size & Grading Guide'}</button>
+          </div>
+          <div class="pdp-sizes">
+            ${p.sizes.map(sz => `
+              <button type="button" class="size-btn ${sz === selectedSize ? 'active' : ''}" data-size="${sz}">${sz}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="pdp-option-block" style="display:flex;align-items:center;justify-content:space-between">
+          <span class="pdp-option-label" style="margin:0">${lang === 'zh' ? '样衣件数' : 'Sample Quantity'}</span>
+          <div class="qty-box">
+            <button type="button" id="pdp-qty-minus">−</button>
+            <span id="pdp-qty-val">${sampleQty}</span>
+            <button type="button" id="pdp-qty-plus">+</button>
+          </div>
+        </div>
+
+        <div class="pdp-cta-stack">
+          <button type="button" class="btn-primary" id="pdp-add-bag" style="width:100%">
+            ${lang === 'zh' ? `加入样衣购物袋 · $${p.samplePrice * sampleQty}` : `Add Sample to Bag · $${p.samplePrice * sampleQty}`}
+          </button>
+          <button type="button" class="btn-secondary" id="pdp-buy-now" style="width:100%">
+            ${lang === 'zh' ? '立即结算样衣订单' : 'Order Sample Now (Direct Checkout)'}
+          </button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <a class="btn-secondary" href="contact.html?style=${encodeURIComponent(p.sku + ' ' + p.nameEn)}">${lang === 'zh' ? '提交大货询盘' : 'Request Bulk Quote'}</a>
+            <button type="button" class="btn-secondary" id="pdp-wish-btn">${wished ? (lang === 'zh' ? '♥ 已收藏' : '♥ Saved') : (lang === 'zh' ? '♡ 收藏款式' : '♡ Save Style')}</button>
+          </div>
+        </div>
+
+        <div class="pdp-accordions answers">
+          <details open>
+            <summary>${lang === 'zh' ? '面料与工艺细节' : 'Fabric & Construction'}</summary>
+            <div>
+              <p>${fabric}</p>
+              <p>${lang === 'zh' ? '支持品牌定制织标、热转印洗标、吊牌及专属包装方案。' : 'Custom woven labels, tagless heat-transfer care prints, hangtags and retail packaging supported.'}</p>
+            </div>
+          </details>
+          <details>
+            <summary>${lang === 'zh' ? '打样与大货周期' : 'Sample & Production Lead Time'}</summary>
+            <div>
+              <p>${lang === 'zh' ? '有现货坯布且品质符合要求时，替代色通常为 7–10 天，指定颜色及印花通常为 15–21 天。' : 'With greige fabric available and the specified quality, samples normally take 7–10 days in substitute colours or 15–21 days in the requested colours and prints.'}</p>
+              <p>${lang === 'zh' ? '自收到订单起，首单通常为 90 天，翻单通常为 75 天。生产基地：' + p.origin : 'Typical bulk lead time from order receipt: 90 days for new orders / 75 days for repeats. Origin: ' + p.origin}</p>
+            </div>
+          </details>
+          <details>
+            <summary>${lang === 'zh' ? '合规认证与品控标准' : 'Compliance & Quality Control'}</summary>
+            <div>
+              <p>${lang === 'zh' ? '本款可于持有 OEKO-TEX® Standard 100、OEKO-TEX® STeP、GOTS、GRS、BSCI 及 ISO 9001 认证的工厂生产，执行 AQL 2.5 出货检验及 100% 过检针机检验。' : 'Produced in facilities certified to OEKO-TEX® Standard 100, STeP, GOTS, GRS, amfori BSCI and ISO 9001 with AQL 2.5 final inspection & 100% needle detection.'}</p>
+              <p><a class="text-link" href="certificates.html">${lang === 'zh' ? '查看全部 13 项工厂认证原图' : 'View all 13 factory certificates'}</a></p>
+            </div>
+          </details>
+        </div>
+      </div>
+    `;
+
+    const gallery = document.getElementById('pdp-photos');
+    const counter = document.getElementById('pdp-photo-count');
+    gallery.scrollLeft = photoIndex * gallery.clientWidth;
+    if (counter) gallery.addEventListener('scroll', () => {
+      counter.textContent = (1 + Math.round(gallery.scrollLeft / gallery.clientWidth)) + ' / ' + p.images.length;
+    }, { passive: true });
+
+    // Bind events
+    document.querySelectorAll('[data-color-idx]').forEach(btn => {
+      btn.addEventListener('click', () => { selectedColorIdx = parseInt(btn.getAttribute('data-color-idx'), 10); renderPDP(); });
+    });
+    document.querySelectorAll('[data-size]').forEach(btn => {
+      btn.addEventListener('click', () => { selectedSize = btn.getAttribute('data-size'); renderPDP(); });
+    });
+    document.getElementById('pdp-qty-minus')?.addEventListener('click', () => { sampleQty = Math.max(1, sampleQty - 1); renderPDP(); });
+    document.getElementById('pdp-qty-plus')?.addEventListener('click', () => { sampleQty = Math.min(20, sampleQty + 1); renderPDP(); });
+    document.getElementById('pdp-add-bag')?.addEventListener('click', () => {
+      CW.addToCart(p.id, { color: colorObj.nameEn, size: selectedSize, qty: sampleQty });
+    });
+    document.getElementById('pdp-buy-now')?.addEventListener('click', () => {
+      CW.addToCart(p.id, { color: colorObj.nameEn, size: selectedSize, qty: sampleQty, openDrawer: false });
+      location.href = CW.pageURL('checkout.html');
+    });
+    document.getElementById('pdp-wish-btn')?.addEventListener('click', () => {
+      const saved = CW.toggleWishlist(p.id);
+      CW.toast(saved ? (lang === 'zh' ? '已加入收藏夹' : 'Saved to your account') : (lang === 'zh' ? '已取消收藏' : 'Removed from saved styles'));
+      renderPDP();
+    });
+    document.getElementById('open-size-modal')?.addEventListener('click', () => {
+      document.getElementById('size-modal').classList.add('open');
+    });
+    document.querySelectorAll('[data-zoom-src]').forEach(box => {
+      box.addEventListener('click', () => {
+        document.getElementById('zoom-img').src = box.getAttribute('data-zoom-src');
+        document.getElementById('zoom-modal').classList.add('open');
+      });
+    });
+
+    // Related styles (prefer same category first, then others)
+    const related = [
+      ...CW_DATA.products.filter(x => x.id !== p.id && x.category === p.category),
+      ...CW_DATA.products.filter(x => x.id !== p.id && x.category !== p.category)
+    ].slice(0, 4);
+    document.getElementById('pdp-related').innerHTML = related.map(x => CW.productCardHTML(x)).join('');
+  }
+
+  function bootPDP() {
+    loadProduct();
+    document.getElementById('close-size-modal')?.addEventListener('click', () => document.getElementById('size-modal').classList.remove('open'));
+    document.getElementById('close-zoom-modal')?.addEventListener('click', () => document.getElementById('zoom-modal').classList.remove('open'));
+    ['size-modal', 'zoom-modal'].forEach(id => {
+      document.getElementById(id)?.addEventListener('click', e => { if (e.target.id === id) e.target.classList.remove('open'); });
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootPDP);
+  else bootPDP();
+  window.addEventListener('cw:langchange', renderPDP);
+</script>
+<script src="atelier-motion.js?v=v1-polish-1" defer></script>
+</body>
+</html>

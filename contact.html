@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="site-shell.js?v=back-navigation-1"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Trade Enquiries & Contact | CHIC WINGS</title>
+  <link rel="icon" href="assets/brand/favicon.svg">
+  <link rel="stylesheet" href="chantelle.css?v=snap-exact-1">
+  <link rel="stylesheet" href="assets/phone/phone.css">
+  <script src="assets/phone/libphonenumber-max.js"></script>
+  <script src="phone-field.js"></script>
+  <link rel="stylesheet" href="atelier.css?v=v1-polish-2">
+</head>
+<body>
+<div id="cw-header"></div>
+
+<main>
+  <section class="page-hero">
+    <nav class="breadcrumb">
+      <a href="chantelle.html" data-en="Home" data-zh="首页">Home</a><span>/</span>
+      <span data-en="Contact & Trade Enquiries" data-zh="联系我们与询盘">Contact &amp; Trade Enquiries</span>
+    </nav>
+    <h1 data-en="Discuss your next collection." data-zh="洽谈新一季合作">Discuss your next collection.</h1>
+    <p data-en="Share a style reference, target quantity, fabric requirement or delivery window." data-zh="请填写参考款式、目标数量、面料要求或期望交期。">Share a style reference, target quantity, fabric requirement or delivery window.</p>
+  </section>
+
+  <section class="block buyer-columns" style="--buyer-columns:1.15fr 0.85fr;gap:clamp(28px,4vw,64px);align-items:start">
+    <div class="panel-card">
+      <h2 class="enquiry-title" style="margin-bottom:20px" data-en="Trade & Sample Inquiry Form" data-zh="合作与打样需求">Trade &amp; Sample Inquiry Form</h2>
+      <form class="form-grid" id="contact-form">
+        <div class="form-row-2">
+          <div class="field">
+            <label data-en="Your Name *" data-zh="您的姓名 *">Your Name *</label>
+            <input type="text" id="c-name" required placeholder="Alex Laurent">
+          </div>
+          <div class="field">
+            <label data-en="Company / Brand *" data-zh="公司或品牌名称 *">Company / Brand *</label>
+            <input type="text" id="c-company" required placeholder="Maison Atelier Paris">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label data-en="Business Email *" data-zh="企业邮箱 *">Business Email *</label>
+            <input type="email" id="c-email" required placeholder="buyer@brand.com">
+          </div>
+          <div class="field">
+            <label for="c-dial" data-en="WhatsApp / Phone *" data-zh="WhatsApp / 电话 *">WhatsApp / Phone *</label>
+            <div class="phone-field" id="c-phone-field">
+              <div class="phone-picker"><span class="phone-current-flag phone-flag" hidden></span><span class="phone-current-code" aria-hidden="true">Select code</span><select id="c-dial" required name="phoneCountry" aria-label="Country calling code"><option value="">Select code</option></select></div>
+              <input id="c-phone" type="tel" inputmode="tel" autocomplete="tel-national" required disabled placeholder="National number">
+              <input type="hidden" name="phone" value="">
+            </div>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label data-en="Product Category" data-zh="意向品类">Product Category</label>
+            <select id="c-cat">
+              <option value="Lingerie" data-en="Lingerie (Bra / Bralette / Jumpsuit)" data-zh="时尚内衣（文胸、无钢圈文胸、连体衣）">Lingerie (Bra / Bralette / Jumpsuit)</option>
+              <option value="Underwear" data-en="Underwear (Men's / Women's / Kids')" data-zh="日常内裤（男士、女士、童装）">Underwear (Men's / Women's / Kids')</option>
+              <option value="Bonded" data-en="Bonded Seamless" data-zh="无痕贴合">Bonded Seamless</option>
+              <option value="Shapewear" data-en="Shapewear" data-zh="塑身美体">Shapewear</option>
+              <option value="Sleepwear" data-en="Sleepwear &amp; Loungewear" data-zh="睡衣家居服">Sleepwear &amp; Loungewear</option>
+              <option value="Swimwear" data-en="Swimwear" data-zh="泳装">Swimwear</option>
+              <option value="Activewear" data-en="Activewear" data-zh="运动内衣">Activewear</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-en="Target Volume (pcs / color)" data-zh="预计单色数量">Target Volume (pcs / color)</label>
+            <select id="c-qty">
+              <option value="Sample Only" data-en="Sample Development First" data-zh="先安排打样">Sample Development First</option>
+              <option value="500-1000" data-en="500 – 1,000 pcs / color (China)" data-zh="每色 500–1,000 件（中国）">500 – 1,000 pcs / color (China)</option>
+              <option value="1000-3000" data-en="1,000 – 3,000 pcs / color" data-zh="每色 1,000–3,000 件">1,000 – 3,000 pcs / color</option>
+              <option value="3000+" data-en="3,000+ pcs / color (China / Bangladesh)" data-zh="每色 3,000 件以上（中国或孟加拉国）">3,000+ pcs / color (China / Bangladesh)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label data-en="Style Reference / Message *" data-zh="款式编号与需求说明 *">Style Reference / Message *</label>
+          <textarea id="c-msg" rows="5" required data-placeholder-zh="请填写款号、面料偏好、预计交期或其他打样要求。" data-placeholder-en="Share style SKU, fabric preferences, target delivery date or attach tech-pack notes..." placeholder="Share style SKU, fabric preferences, target delivery date or attach tech-pack notes..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary" data-en="Prepare enquiry email" data-zh="生成询盘邮件">Prepare enquiry email</button>
+      </form>
+      <div id="contact-success" style="display:none;margin-top:20px;padding:18px;background:var(--sage-pale);border:1px solid var(--forest)">
+        <strong style="font-family:var(--serif);font-size:22px;display:block" data-en="Email draft ready" data-zh="询盘邮件草稿已准备好">Email draft ready</strong>
+        <p style="font-size:14px;color:var(--ink-muted);margin-top:6px" data-en="Open the draft in your email app to review and send it to Zoe Chen." data-zh="请在邮件应用中核对草稿，再发送给 Zoe Chen。">Open the draft in your email app to review and send it to Zoe Chen.</p>
+        <a id="contact-mail" class="text-link" data-en="Open email draft" data-zh="打开邮件草稿">Open email draft</a>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:24px">
+      <div class="panel-card" style="background:var(--sage-pale)">
+        <p class="tag" data-en="Direct Merchandising Desk" data-zh="官方外贸与业务对接">Direct Merchandising Desk</p>
+        <h3 style="font-family:var(--serif);font-size:30px;margin:10px 0 14px">Zoe Chen · Sales &amp; Sourcing</h3>
+        <div style="display:grid;gap:10px;font-size:15px">
+          <a href="mailto:zoe.chen@chic-wings.com">Email: zoe.chen@chic-wings.com</a>
+          <a href="https://wa.me/8613774668116" target="_blank" rel="noopener">WhatsApp: +86 13774668116</a>
+          <a href="https://www.linkedin.com/company/chic-wings-lingerie-fashion-accessories/home/" target="_blank" rel="noopener">LinkedIn: Chic Wings Intimate</a>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <p class="tag" data-en="Factory Addresses" data-zh="三大工厂地址">Factory Addresses</p>
+        <div style="display:grid;gap:16px;margin-top:14px;font-size:13.5px;line-height:1.6;color:var(--ink-muted)">
+          <div>
+            <strong style="color:var(--ink);display:block">Xiamen HQ &amp; Factory (China)</strong>
+            No. 568 Dongren West Second Road, Jimei District, Xiamen, China 361022
+          </div>
+          <div>
+            <strong style="color:var(--ink);display:block">Hunan Factory (China)</strong>
+            7F, Building 8, Zone A, Zhangjiang High-Tech Industrial Park, Taoyuan County, Changde, Hunan 415799
+          </div>
+          <div>
+            <strong style="color:var(--ink);display:block">Chattogram Factory (Bangladesh)</strong>
+            Plot #01, Sector #07/A, CEPZ, South Halishahar, Bandar, Chattogram, Bangladesh
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="cw-footer"></div>
+
+<script src="site-data.js?v=verified-info-1"></script>
+<script>
+  function bootContact() {
+    let style = null;
+    try { style = new URLSearchParams(location.search).get('style'); } catch {}
+    if (style) {
+      document.getElementById('c-msg').value = `Inquiry regarding style: ${style}\nTarget quantity & delivery window: `;
+    }
+    const user = window.CW ? CW.getUser() : null;
+    if (user) {
+      document.getElementById('c-name').value = user.name || '';
+      document.getElementById('c-email').value = user.email || '';
+      document.getElementById('c-company').value = user.company || '';
+    }
+    const form = document.getElementById('contact-form');
+    const phone = CWPhone.mount(document.getElementById('c-phone-field'));
+    window.addEventListener('cw:langchange', phone.translate);
+    const result = document.getElementById('contact-success');
+    form.addEventListener('input', () => { result.style.display = 'none'; });
+    form.addEventListener('change', () => { result.style.display = 'none'; });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const international = phone.validate();
+      if (!international || !form.reportValidity()) return;
+      const val = id => document.getElementById(id).value.trim();
+      const body = ['Name: ' + val('c-name'), 'Company: ' + val('c-company'),
+        'Email: ' + val('c-email'), 'WhatsApp / Phone: ' + international,
+        'Category: ' + val('c-cat'), 'Volume: ' + val('c-qty'), '', val('c-msg')].join('\n');
+      document.getElementById('contact-mail').href = 'mailto:zoe.chen@chic-wings.com?subject=' +
+        encodeURIComponent('Trade enquiry · ' + val('c-company')) + '&body=' + encodeURIComponent(body);
+      result.style.display = 'block';
+      document.getElementById('contact-mail').focus();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootContact);
+  else bootContact();
+</script>
+<script src="atelier-motion.js?v=v1-polish-1" defer></script>
+</body>
+</html>

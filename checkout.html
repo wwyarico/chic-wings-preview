@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="site-shell.js?v=back-navigation-1"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Checkout & Payment | CHIC WINGS</title>
+  <link rel="icon" href="assets/brand/favicon.svg">
+  <link rel="stylesheet" href="chantelle.css?v=snap-exact-1">
+  <link rel="stylesheet" href="assets/phone/phone.css">
+  <script src="assets/phone/libphonenumber-max.js"></script>
+  <script src="phone-field.js"></script>
+  <link rel="stylesheet" href="atelier.css?v=v1-polish-2">
+</head>
+<body>
+<div id="cw-header"></div>
+
+<main>
+  <section class="page-hero">
+    <nav class="breadcrumb">
+      <a href="chantelle.html" data-en="Home" data-zh="首页">Home</a><span>/</span>
+      <a href="cart.html" data-en="Sample Bag" data-zh="样衣购物袋">Sample Bag</a><span>/</span>
+      <span data-en="Checkout & Payment" data-zh="结算与支付">Checkout &amp; Payment</span>
+    </nav>
+    <h1 data-en="Checkout & Payment" data-zh="结算与支付">Checkout &amp; Payment</h1>
+    <p data-en="Accepted payment methods are T/T (bank transfer) and L/C (letter of credit)." data-zh="接受 T/T 银行电汇与 L/C 信用证。">Accepted payment methods are T/T (bank transfer) and L/C (letter of credit).</p>
+  </section>
+
+  <section class="block" id="checkout-root"></section>
+</main>
+
+<div id="cw-footer"></div>
+
+<script src="site-data.js?v=verified-info-1"></script>
+<script>
+
+  function renderCheckout() {
+    const lang = CW.getLang();
+    const cart = CW.getCart();
+    const user = CW.getUser();
+    const root = document.getElementById('checkout-root');
+
+    if (!cart.length) {
+      root.innerHTML = `
+        <div class="panel-card" style="max-width:620px;margin:0 auto;text-align:center;padding:56px 24px">
+          <h2 style="font-size:34px">${lang === 'zh' ? '购物袋为空，请先添加样衣' : 'Your bag is empty'}</h2>
+          <p style="color:var(--ink-muted);margin:12px 0 24px">${lang === 'zh' ? '前往产品中心添加样衣款式后即可结算。' : 'Add sample styles from the catalog before proceeding to payment.'}</p>
+          <a class="btn-primary" href="catalog.html">${lang === 'zh' ? '前往产品中心' : 'Browse Catalog'}</a>
+        </div>
+      `;
+      return;
+    }
+
+    let subtotal = 0;
+    const summaryRows = cart.map(item => {
+      const p = CW_DATA.products.find(x => x.id === item.productId);
+      if (!p) return '';
+      subtotal += p.samplePrice * item.qty;
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px">
+          <div>
+            <strong>${lang === 'zh' ? p.nameZh : p.nameEn}</strong>
+            <div style="font-size:12px;color:var(--ink-soft)">${p.sku} · ${item.color} / ${item.size} × ${item.qty}</div>
+          </div>
+          <span>$${p.samplePrice * item.qty}</span>
+        </div>
+      `;
+    }).join('');
+
+    const oldForm = root.querySelector('form');
+    const previous = oldForm ? Object.fromEntries(new FormData(oldForm)) : {};
+    const oldNumber = oldForm?.querySelector('[type=tel]')?.value || '';
+
+    root.innerHTML = `
+      <form id="checkout-form" class="buyer-columns" style="--buyer-columns:1.25fr 0.75fr;gap:clamp(28px,4vw,56px);align-items:start">
+        <div style="display:grid;gap:28px">
+          <!-- 1. Shipping Details -->
+          <div class="panel-card">
+            <p class="tag">01 · ${lang === 'zh' ? '收货与买手信息' : 'Shipping & Buyer Details'}</p>
+            <h3 style="font-family:var(--serif);font-size:28px;margin:8px 0 18px">${lang === 'zh' ? '收件地址' : 'Delivery Address'}</h3>
+            <div class="form-grid">
+              <div class="form-row-2">
+                <div class="field">
+                  <label>${lang === 'zh' ? '收件人姓名 *' : 'Full Name *'}</label>
+                  <input type="text" id="co-name" required name="buyerName" placeholder="Claire Moreau">
+                </div>
+                <div class="field">
+                  <label>${lang === 'zh' ? '公司 / 品牌 *' : 'Company / Brand *'}</label>
+                  <input type="text" id="co-company" required name="company" placeholder="Maison Nord">
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="field">
+                  <label>${lang === 'zh' ? '联系邮箱 *' : 'Email *'}</label>
+                  <input type="email" id="co-email" required name="email" placeholder="buyer@brand.com">
+                </div>
+                <div class="field">
+                  <label>${lang === 'zh' ? '国家 / 地区 *' : 'Country / Region *'}</label>
+                  <select name="country" required id="co-country"></select>
+                </div>
+              </div>
+              <div class="field">
+            <label for="co-dial" data-en="WhatsApp / Phone *" data-zh="WhatsApp / 电话 *">${lang === 'zh' ? 'WhatsApp / 电话 *' : 'WhatsApp / Phone *'}</label>
+            <div class="phone-field" id="co-phone-field">
+              <div class="phone-picker"><span class="phone-current-flag phone-flag" hidden></span><span class="phone-current-code" aria-hidden="true">Select code</span><select id="co-dial" required name="phoneCountry" aria-label="Country calling code"><option value="">Select code</option></select></div>
+              <input id="co-phone" type="tel" inputmode="tel" autocomplete="tel-national" required disabled placeholder="National number">
+              <input type="hidden" name="phone" value="">
+            </div>
+          </div>
+              <div class="field">
+                <label>${lang === 'zh' ? '详细街道地址 *' : 'Street Address *'}</label>
+                <input type="text" name="address" id="co-addr" required placeholder="24 Rue du Faubourg Saint-Honoré, 75008 Paris">
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <p class="tag">02 · ${lang === 'zh' ? '贸易付款方式' : 'Trade payment terms'}</p>
+            <div class="field" style="margin-top:12px">
+              <label for="co-payment">${lang === 'zh' ? '付款方式 *' : 'Payment method *'}</label>
+              <select id="co-payment" name="payment" required>
+                <option value="">${lang === 'zh' ? '请选择付款方式' : 'Select payment method'}</option>
+                <option value="T/T">${lang === 'zh' ? 'T/T · 银行电汇' : 'T/T · Bank transfer'}</option>
+                <option value="L/C">${lang === 'zh' ? 'L/C · 信用证' : 'L/C · Letter of credit'}</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <!-- Sticky Summary -->
+        <div class="panel-card checkout-summary">
+          <h3 style="font-family:var(--serif);font-size:28px;margin-bottom:18px">${lang === 'zh' ? '结算清单' : 'Order Summary'}</h3>
+          <div style="display:grid;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--line)">${summaryRows}</div>
+          <p style="margin:18px 0;color:var(--ink-muted)">${lang === 'zh' ? '样衣价格为展示用参考价。最终报价及运费由业务团队确认。' : 'Sample prices are illustrative. Final pricing and freight are subject to quotation.'}</p>
+          <button type="submit" class="btn-primary" style="width:100%">
+            ${lang === 'zh' ? '保存样衣订单草稿' : 'Save sample order draft'}
+          </button>
+        </div>
+      </form>
+    `;
+
+    const form = document.getElementById('checkout-form');
+    const names = new Intl.DisplayNames(lang === 'zh' ? 'zh-CN' : 'en', {type:'region'});
+    form.elements.country.add(new Option(lang === 'zh' ? '请选择收货国家或地区' : 'Select delivery country', ''));
+    for (const iso of libphonenumber.getCountries().sort((a,b) => names.of(a).localeCompare(names.of(b), lang))) {
+      form.elements.country.add(new Option(names.of(iso), iso));
+    }
+    const phone = CWPhone.mount(document.getElementById('co-phone-field'));
+    const defaults = {buyerName: user?.name, company: user?.company, email: user?.email, ...previous};
+    for (const [key, val] of Object.entries(defaults)) {
+      if (val && form.elements[key]) form.elements[key].value = val;
+    }
+    phone.translate();
+    document.getElementById('co-phone').value = oldNumber;
+    phone.validate();
+    document.getElementById('checkout-form')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const international = phone.validate();
+      if (!international || !form.reportValidity()) return;
+      const orderId = 'CW-' + Math.floor(100000 + Math.random() * 900000);
+      const order = {
+        id: orderId,
+        date: new Date().toISOString().slice(0, 10),
+        items: cart,
+        total: subtotal, draft: true,
+        buyerName: form.elements.buyerName.value, email: form.elements.email.value, company: form.elements.company.value,
+        country: form.elements.country.value, address: form.elements.address.value,
+        phone: international, phoneCountry: form.elements.phoneCountry.value,
+        paymentMethod: form.elements.payment.value
+      };
+      CW.saveOrder(order);
+      CW.saveCart([]);
+      root.innerHTML = `
+        <div class="panel-card" style="max-width:680px;margin:0 auto;text-align:center;padding:52px 28px;background:var(--sage-pale)">
+          <p class="tag">${lang === 'zh' ? '草稿已保存' : 'Draft saved'}</p>
+          <h2 style="font-size:44px;margin:12px 0">${orderId}</h2>
+          <p style="font-size:15.5px;color:var(--ink-muted);line-height:1.7">
+            ${lang === 'zh' ? '草稿已保存在此浏览器。请联系业务团队确认价格、运费及付款安排。' : 'Your draft is saved in this browser. Contact our team to confirm prices, freight and payment arrangements.'}
+          </p>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px">
+            <a class="btn-primary" href="account.html">${lang === 'zh' ? '查看我的订单' : 'View in My Account'}</a>
+            <a class="btn-secondary" href="catalog.html">${lang === 'zh' ? '继续浏览产品' : 'Return to Catalog'}</a>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderCheckout);
+  else renderCheckout();
+  window.addEventListener('cw:langchange', renderCheckout);
+</script>
+<script src="atelier-motion.js?v=v1-polish-1" defer></script>
+</body>
+</html>

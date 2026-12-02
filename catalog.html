@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="site-shell.js?v=back-navigation-1"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Catalog | CHIC WINGS</title>
+  <link rel="icon" href="assets/brand/favicon.svg">
+  <link rel="stylesheet" href="chantelle.css?v=snap-exact-1">
+  <link rel="stylesheet" href="atelier.css?v=v1-polish-2">
+</head>
+<body>
+<div id="cw-header">
+  <header class="site-header">
+    <div class="mast">
+      <div class="mast-left"><a class="brand" href="chantelle.html"><img class="wing" src="assets/brand/wing.svg" alt=""><img class="wordmark" src="assets/chic-wings.png" alt="CHIC WINGS"></a></div>
+      <div class="mast-actions"><a class="util-btn" href="account.html">Sign In</a><a class="util-btn" href="cart.html">Bag</a></div>
+    </div>
+  </header>
+</div>
+
+<main>
+  <section class="page-hero">
+    <nav class="breadcrumb" id="cat-breadcrumb"><a href="chantelle.html">Home</a><span>/</span><span>Catalog</span></nav>
+    <h1 id="cat-title">All Styles</h1>
+    <p id="cat-desc">Explore our complete OEM/ODM intimate apparel collection across Lingerie, Sleepwear, Bonded, Shapewear, Underwear, Swimwear and Activewear.</p>
+  </section>
+
+  <section class="catalog-wrap">
+    <p class="tag" style="margin-bottom:12px" data-en="Preview styles · indicative sample prices" data-zh="款式预览 · 样衣价格待确认">Preview styles · indicative sample prices</p>
+    <!-- Category & Subcategory Pills -->
+    <div class="subcat-pills" id="cat-pills"></div>
+    <div class="subcat-pills" id="subcat-pills" style="display:none;margin-top:-12px"></div>
+
+    <!-- Chantelle-style Multi-Facet Filter Bar -->
+    <div class="filter-toolbar">
+      <div class="filter-groups">
+        <select class="filter-select" id="f-fabric" aria-label="Filter by fabric">
+          <option value="all" data-en="All Fabrics & Craft" data-zh="全部面料与工艺">All Fabrics &amp; Craft</option>
+          <option value="lace" data-en="Floral & Stretch Lace" data-zh="花卉与弹力蕾丝">Floral &amp; Stretch Lace</option>
+          <option value="bonded" data-en="Ultrasonic Bonded" data-zh="无痕热压贴合">Ultrasonic Bonded</option>
+          <option value="mesh" data-en="Sheer Mesh & Tulle" data-zh="轻透波点网纱">Sheer Mesh &amp; Tulle</option>
+          <option value="modal" data-en="Modal & Organic Cotton" data-zh="莫代尔与有机棉">Modal &amp; Organic Cotton</option>
+          <option value="shaping" data-en="Shaping Microfiber" data-zh="高弹塑形面料">Shaping Microfiber</option>
+          <option value="recycled" data-en="Recycled Polyamide" data-zh="再生环保锦纶">Recycled Polyamide</option>
+        </select>
+        <select class="filter-select" id="f-moq" aria-label="Filter by MOQ">
+          <option value="all" data-en="All MOQ Tiers" data-zh="全部起订量">All MOQ Tiers</option>
+          <option value="500" data-en="MOQ 500+ pcs (China)" data-zh="500 件起订（中国）">MOQ 500+ pcs (China)</option>
+          <option value="1000" data-en="MOQ 1,000+ pcs (China)" data-zh="1,000 件起订（中国）">MOQ 1,000+ pcs (China)</option>
+        </select>
+        <select class="filter-select" id="f-sort" aria-label="Sort styles">
+          <option value="featured" data-en="Sort: Featured" data-zh="排序：精选推荐">Sort: Featured</option>
+          <option value="price-asc" data-en="Sample Price: Low to High" data-zh="样衣价格：由低到高">Sample Price: Low to High</option>
+          <option value="price-desc" data-en="Sample Price: High to Low" data-zh="样衣价格：由高到低">Sample Price: High to Low</option>
+          <option value="moq-asc" data-en="MOQ: Lowest First" data-zh="起订量：由低到高">MOQ: Lowest First</option>
+        </select>
+        <button type="button" class="pill-btn" id="f-reset" style="display:none" data-en="Clear Filters" data-zh="重置筛选">Clear Filters</button>
+      </div>
+      <div class="catalog-count" id="cat-count" role="status">10 styles</div>
+    </div>
+
+    <!-- Product Grid (Strict Bottom Alignment) -->
+    <div class="cards" id="catalog-grid"></div>
+  </section>
+</main>
+
+<div id="cw-footer"></div>
+
+<script src="site-data.js?v=verified-info-1"></script>
+<script>
+  const state = {
+    category: 'all',
+    sub: 'all',
+    fabric: 'all',
+    moq: 'all',
+    sort: 'featured'
+  };
+
+  function readParams() {
+    try {
+      const sp = new URLSearchParams(location.search);
+      state.category = sp.get('category') || 'all';
+      state.sub = sp.get('sub') || 'all';
+    } catch {}
+  }
+
+  function updateURL() {
+    try {
+      const sp = new URLSearchParams(location.search);
+      sp.delete('category');
+      sp.delete('sub');
+      if (state.category !== 'all') sp.set('category', state.category);
+      if (state.sub !== 'all') sp.set('sub', state.sub);
+      const qs = sp.toString();
+      history.replaceState(null, '', CW.pageURL('catalog.html?' + qs + location.hash));
+    } catch {}
+  }
+
+  function renderCatalog() {
+    if (!window.CW || !window.CW_DATA) return;
+    const lang = CW.getLang();
+    const cats = CW_DATA.categories;
+    const activeCat = cats.find(c => c.id === state.category);
+    const activeSub = activeCat && activeCat.subs ? activeCat.subs.find(s => s.id === state.sub) : null;
+
+    const bc = document.getElementById('cat-breadcrumb');
+    bc.innerHTML = `<a href="chantelle.html">${lang === 'zh' ? '首页' : 'Home'}</a><span>/</span><a href="catalog.html">${lang === 'zh' ? '产品中心' : 'Catalog'}</a>` +
+      (activeCat ? `<span>/</span><span>${lang === 'zh' ? activeCat.zh : activeCat.en}</span>` : '') +
+      (activeSub ? `<span>/</span><span>${lang === 'zh' ? activeSub.zh : activeSub.en}</span>` : '');
+
+    document.getElementById('cat-title').textContent = activeSub
+      ? (lang === 'zh' ? activeSub.zh : activeSub.en)
+      : activeCat ? (lang === 'zh' ? activeCat.zh : activeCat.en) : (lang === 'zh' ? '全部产品系列' : 'All Styles');
+    document.getElementById('cat-desc').textContent = activeCat
+      ? (lang === 'zh' ? activeCat.descZh : activeCat.descEn)
+      : (lang === 'zh' ? '覆盖时尚内衣、睡衣家居、无痕贴合、塑身美体、日常内裤、泳装与运动内衣全品类 OEM/ODM 制造，每一品类均已上架实拍案例商品。' : 'Explore our complete OEM/ODM intimate apparel collection across Lingerie, Sleepwear, Bonded, Shapewear, Underwear, Swimwear and Activewear.');
+
+    const catPills = document.getElementById('cat-pills');
+    catPills.innerHTML = `<button type="button" class="pill-btn ${state.category === 'all' ? 'active' : ''}" data-cat="all">${lang === 'zh' ? '全部品类' : 'All Categories'} (${CW_DATA.products.length})</button>` +
+      cats.map(c => {
+        const cnt = CW_DATA.products.filter(p => p.category === c.id).length;
+        return `<button type="button" class="pill-btn ${state.category === c.id ? 'active' : ''}" data-cat="${c.id}">${lang === 'zh' ? c.zh : c.en} (${cnt})</button>`;
+      }).join('');
+
+    const subWrap = document.getElementById('subcat-pills');
+    if (activeCat && activeCat.subs.length) {
+      subWrap.style.display = 'flex';
+      subWrap.innerHTML = `<button type="button" class="pill-btn ${state.sub === 'all' ? 'active' : ''}" data-sub="all">${lang === 'zh' ? '全部子类' : 'All ' + activeCat.en}</button>` +
+        activeCat.subs.map(s => `<button type="button" class="pill-btn ${state.sub === s.id ? 'active' : ''}" data-sub="${s.id}">${lang === 'zh' ? s.zh : s.en}</button>`).join('');
+    } else {
+      subWrap.style.display = 'none';
+      subWrap.innerHTML = '';
+    }
+
+    document.querySelectorAll('#f-fabric option, #f-moq option, #f-sort option').forEach(opt => {
+      opt.textContent = lang === 'zh' ? opt.getAttribute('data-zh') : opt.getAttribute('data-en');
+    });
+
+    let list = CW_DATA.products.filter(p => {
+      if (state.category !== 'all' && p.category !== state.category) return false;
+      if (state.sub !== 'all' && p.sub !== state.sub) return false;
+      if (state.fabric !== 'all' && p.fabricTag !== state.fabric) return false;
+      if (state.moq === '500' && p.moqChina > 500) return false;
+      if (state.moq === '1000' && p.moqChina < 1000) return false;
+      return true;
+    });
+
+    if (state.sort === 'price-asc') list.sort((a, b) => a.samplePrice - b.samplePrice);
+    else if (state.sort === 'price-desc') list.sort((a, b) => b.samplePrice - a.samplePrice);
+    else if (state.sort === 'moq-asc') list.sort((a, b) => a.moqChina - b.moqChina);
+
+    const hasFilter = state.category !== 'all' || state.fabric !== 'all' || state.moq !== 'all';
+    document.getElementById('f-reset').style.display = hasFilter ? 'inline-flex' : 'none';
+    document.getElementById('cat-count').textContent = lang === 'zh' ? `共 ${list.length} 款` : `${list.length} styles`;
+
+    const grid = document.getElementById('catalog-grid');
+    const previous = grid.dataset.results;
+    const results = list.map(p => p.id).join(',');
+    grid.dataset.results = results;
+    if (!list.length) {
+      if (state.sub === 'kids-underwear') {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:64px 24px;background:var(--paper);border:1px solid var(--line)">
+          <p class="tag">${lang === 'zh' ? '童装内衣 · OEM / ODM 定制开发' : "Kids' Underwear · OEM / ODM Program"}</p>
+          <h3 style="font-family:var(--serif);font-size:32px;margin:10px 0 12px">${lang === 'zh' ? '童装系列实拍图即将上线' : 'Line Sheet & Samples Available on Request'}</h3>
+          <p style="color:var(--ink-muted);max-width:560px;margin:0 auto 22px;font-size:14.5px;line-height:1.7">${lang === 'zh' ? '我们于厦门与孟加拉基地长期承接欧美标准童装有机棉内裤及家居套装（中国 1,000 件起订，孟加拉 3,000 件起订）。欢迎直接联系获取童装电子画册与样衣。' : 'Our China and Bangladesh facilities manufacture OEKO-TEX® Class I & GOTS organic cotton kids\' underwear multipacks (China MOQ 1,000 pcs · Bangladesh MOQ 3,000 pcs). Contact our team for the full kids\' line sheet.'}</p>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
+            <a class="btn-primary" href="contact.html?style=Kids%20Underwear">${lang === 'zh' ? '索取童装画册与打样' : "Request Kids' Line Sheet"}</a>
+            <button type="button" class="btn-secondary" id="empty-reset">${lang === 'zh' ? '浏览其他品类' : 'Browse All Styles'}</button>
+          </div>
+        </div>`;
+      } else {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:56px 20px;background:var(--paper);border:1px solid var(--line)"><p style="color:var(--ink-muted);margin-bottom:16px">${lang === 'zh' ? '当前筛选条件下暂无匹配款式。' : 'No styles match the selected filters.'}</p><button type="button" class="btn-secondary" id="empty-reset">${lang === 'zh' ? '查看全部款式' : 'Reset All Filters'}</button></div>`;
+      }
+      document.getElementById('empty-reset')?.addEventListener('click', resetAll);
+    } else {
+      grid.innerHTML = list.map(p => CW.productCardHTML(p)).join('');
+    }
+    if (previous !== undefined && previous !== results && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      grid.animate([{ opacity: 0.65, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 180, easing: 'ease-out' });
+    }
+  }
+
+  function resetAll() {
+    state.category = 'all'; state.sub = 'all'; state.fabric = 'all'; state.moq = 'all'; state.sort = 'featured';
+    document.getElementById('f-fabric').value = 'all';
+    document.getElementById('f-moq').value = 'all';
+    document.getElementById('f-sort').value = 'featured';
+    updateURL();
+    renderCatalog();
+  }
+
+  function bootCatalog() {
+    readParams();
+    renderCatalog();
+    document.getElementById('cat-pills').addEventListener('click', e => {
+      const btn = e.target.closest('[data-cat]');
+      if (!btn) return;
+      state.category = btn.getAttribute('data-cat');
+      state.sub = 'all';
+      updateURL();
+      renderCatalog();
+    });
+    document.getElementById('subcat-pills').addEventListener('click', e => {
+      const btn = e.target.closest('[data-sub]');
+      if (!btn) return;
+      state.sub = btn.getAttribute('data-sub');
+      updateURL();
+      renderCatalog();
+    });
+    document.getElementById('f-fabric').addEventListener('change', e => { state.fabric = e.target.value; renderCatalog(); });
+    document.getElementById('f-moq').addEventListener('change', e => { state.moq = e.target.value; renderCatalog(); });
+    document.getElementById('f-sort').addEventListener('change', e => { state.sort = e.target.value; renderCatalog(); });
+    document.getElementById('f-reset').addEventListener('click', resetAll);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCatalog);
+  else bootCatalog();
+  window.addEventListener('cw:langchange', renderCatalog);
+</script>
+<script src="atelier-motion.js?v=v1-polish-1" defer></script>
+</body>
+</html>

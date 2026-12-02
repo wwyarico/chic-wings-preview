@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="site-shell.js?v=back-navigation-1"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Account & Sign In | CHIC WINGS</title>
+  <link rel="icon" href="assets/brand/favicon.svg">
+  <link rel="stylesheet" href="chantelle.css?v=snap-exact-1">
+  <link rel="stylesheet" href="atelier.css?v=v1-polish-2">
+</head>
+<body>
+<div id="cw-header"></div>
+
+<main id="account-main"></main>
+
+<div id="cw-footer"></div>
+
+<script src="site-data.js?v=verified-info-1"></script>
+<script>
+  let authTab = 'login';
+
+  function renderAccount() {
+    const lang = CW.getLang();
+    const user = CW.getUser();
+    const root = document.getElementById('account-main');
+
+    if (user) {
+      const orders = CW.getOrders();
+      const wishIds = CW.getWishlist();
+      const wishProducts = wishIds.map(id => CW_DATA.products.find(p => p.id === id)).filter(Boolean);
+
+      root.innerHTML = `
+        <section class="page-hero">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+            <div>
+              <p class="tag">${lang === 'zh' ? '品牌买手账户' : 'Buyer Account'}</p>
+              <h1 style="margin-top:8px">${lang === 'zh' ? '欢迎回来，' : 'Welcome back, '}${user.name}</h1>
+              <p>${user.company ? user.company + ' · ' : ''}${user.email}</p>
+            </div>
+            <button type="button" class="btn-secondary" id="btn-logout">${lang === 'zh' ? '退出登录' : 'Sign Out'}</button>
+          </div>
+        </section>
+
+        <section class="block" style="display:grid;gap:48px">
+          <div>
+            <h2 style="font-size:36px;margin-bottom:18px">${lang === 'zh' ? '样衣订单记录' : 'Sample Order History'}</h2>
+            ${orders.length ? `
+              <div style="display:grid;gap:14px">
+                ${orders.map(o => `
+                  <div class="panel-card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
+                    <div>
+                      <span class="cert-code">${o.id}</span>
+                      <strong style="margin-left:10px">${o.date}</strong>
+                      <p style="font-size:13.5px;color:var(--ink-muted);margin-top:6px">${o.items.length} ${lang === 'zh' ? '项样衣' : 'items'} · ${o.paymentMethod}${o.shippingMethod ? " · " + o.shippingMethod : ""}</p>
+                    </div>
+                    <div style="text-align:right">
+                      <strong style="font-family:var(--serif);font-size:26px">$${o.total}</strong>
+                      <div style="font-size:12px;color:var(--leaf);font-weight:600">${lang === 'zh' ? '本机订单记录' : 'Local order record'}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `<div class="panel-card"><p style="color:var(--ink-muted)">${lang === 'zh' ? '您还没有提交过样衣订单。' : 'You have not placed any sample orders yet.'}</p><a class="btn-secondary" href="catalog.html" style="margin-top:14px">${lang === 'zh' ? '浏览产品中心' : 'Browse Catalog'}</a></div>`}
+          </div>
+
+          <div>
+            <h2 style="font-size:36px;margin-bottom:18px">${lang === 'zh' ? '收藏的款式' : 'Saved Styles'} (${wishProducts.length})</h2>
+            ${wishProducts.length ? `<div class="cards">${wishProducts.map(p => CW.productCardHTML(p)).join('')}</div>`
+              : `<div class="panel-card"><p style="color:var(--ink-muted)">${lang === 'zh' ? '暂无收藏款式，可在商品详情页点击收藏。' : 'No saved styles yet. Save styles from any product page to build your seasonal line sheet.'}</p></div>`}
+          </div>
+        </section>
+      `;
+
+      document.getElementById('btn-logout')?.addEventListener('click', () => {
+        CW.setUser(null);
+        CW.toast(lang === 'zh' ? '已安全退出' : 'Signed out');
+        renderAccount();
+      });
+      return;
+    }
+
+    // Chantelle-style Clean Sign In / Create Account Split Portal (Uncropped 16:9 Editorial)
+    root.innerHTML = `
+      <section class="block" style="max-width:1180px;margin:0 auto">
+        <div style="text-align:center;margin-bottom:36px">
+          <p class="tag">${lang === 'zh' ? 'CHIC WINGS 会员与买手中心' : 'CHIC WINGS Account'}</p>
+          <h1 style="font-family:var(--serif);font-size:clamp(38px,4.2vw,58px);margin-top:8px">${authTab === 'login' ? (lang === 'zh' ? '登录您的账户' : 'Sign in to your account') : (lang === 'zh' ? '注册品牌买手账户' : 'Create a buyer account')}</h1>
+          <div class="subcat-pills" style="justify-content:center;margin-top:20px;margin-bottom:0">
+            <button type="button" class="pill-btn ${authTab === 'login' ? 'active' : ''}" data-auth-tab="login">${lang === 'zh' ? '账户登录' : 'Sign In'}</button>
+            <button type="button" class="pill-btn ${authTab === 'register' ? 'active' : ''}" data-auth-tab="register">${lang === 'zh' ? '新用户注册' : 'Create Account'}</button>
+          </div>
+        </div>
+
+        <div class="buyer-columns" style="--buyer-columns:0.92fr 1.18fr;gap:32px;align-items:start">
+          <div class="panel-card">
+            ${authTab === 'login' ? `
+              <form class="form-grid" id="login-form">
+                <div class="field">
+                  <label>${lang === 'zh' ? '电子邮箱' : 'Email Address'}</label>
+                  <input type="email" id="l-email" required placeholder="buyer@brand.com">
+                </div>
+                <div class="field">
+                  <label>${lang === 'zh' ? '密码' : 'Password'}</label>
+                  <input type="password" id="l-pass" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%">${lang === 'zh' ? '立即登录' : 'Sign In'}</button>
+                <button type="button" class="btn-secondary" id="demo-login" style="width:100%">${lang === 'zh' ? '一键体验演示买手账号' : 'One-Click Demo Buyer Sign In'}</button>
+              </form>
+            ` : `
+              <form class="form-grid" id="reg-form">
+                <div class="form-row-2">
+                  <div class="field">
+                    <label>${lang === 'zh' ? '姓名 *' : 'Full Name *'}</label>
+                    <input type="text" id="r-name" required placeholder="Claire Moreau">
+                  </div>
+                  <div class="field">
+                    <label>${lang === 'zh' ? '公司 / 品牌名 *' : 'Company / Brand *'}</label>
+                    <input type="text" id="r-company" required placeholder="Atelier Nord">
+                  </div>
+                </div>
+                <div class="field">
+                  <label>${lang === 'zh' ? '企业邮箱 *' : 'Business Email *'}</label>
+                  <input type="email" id="r-email" required placeholder="claire@ateliernord.com">
+                </div>
+                <div class="field">
+                  <label>${lang === 'zh' ? '设置密码 *' : 'Password *'}</label>
+                  <input type="password" id="r-pass" required minlength="6" placeholder="Minimum 6 characters">
+                </div>
+                <button type="submit" class="btn-primary" style="width:100%">${lang === 'zh' ? '创建账户' : 'Create Buyer Account'}</button>
+              </form>
+            `}
+          </div>
+
+          <div class="panel-card account-editorial-card">
+            <div class="account-editorial-media">
+              <img src="assets/editorial/mesh-wide-film.webp" width="1920" height="1080" alt="CHIC WINGS Buyer Portal" loading="eager">
+            </div>
+            <div style="padding:26px 28px">
+              <p class="tag">${lang === 'zh' ? '会员专属权益' : 'Buyer Account Benefits'}</p>
+              <h3 style="font-family:var(--serif);font-size:28px;margin:10px 0 14px">${lang === 'zh' ? '高效管理选款与样衣订单' : 'Streamline your seasonal sourcing'}</h3>
+              <ul style="display:grid;gap:10px;font-size:13.5px;color:var(--ink-muted);line-height:1.6">
+                <li>✓ ${lang === 'zh' ? '整理样衣订单并向业务团队询价' : 'Prepare a sample order for quotation'}</li>
+                <li>✓ ${lang === 'zh' ? '收藏心仪款号，一键生成大货询盘清单' : 'Save styles across sessions to build seasonal assortments'}</li>
+                <li>✓ ${lang === 'zh' ? '查阅三家工厂的 13 份认证与审核文件' : 'View all 13 factory certifications and audit records'}</li>
+                <li>✓ ${lang === 'zh' ? '支持 T/T 汇款与 L/C 信用证贸易结算条款' : 'Trade payment by T/T or L/C'}</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    document.querySelectorAll('[data-auth-tab]').forEach(btn => {
+      btn.addEventListener('click', () => { authTab = btn.getAttribute('data-auth-tab'); renderAccount(); });
+    });
+    document.getElementById('login-form')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const email = document.getElementById('l-email').value.trim();
+      CW.setUser({ name: email.split('@')[0], email, company: 'Registered Buyer' });
+      CW.toast(lang === 'zh' ? '登录成功' : 'Signed in successfully');
+      renderAccount();
+    });
+    document.getElementById('demo-login')?.addEventListener('click', () => {
+      CW.setUser({ name: 'Claire Moreau', email: 'claire@maison-nord.fr', company: 'Maison Nord Paris' });
+      CW.toast(lang === 'zh' ? '已使用演示买手账号登录' : 'Signed in as Demo Buyer');
+      renderAccount();
+    });
+    document.getElementById('reg-form')?.addEventListener('submit', e => {
+      e.preventDefault();
+      CW.setUser({
+        name: document.getElementById('r-name').value.trim(),
+        company: document.getElementById('r-company').value.trim(),
+        email: document.getElementById('r-email').value.trim()
+      });
+      CW.toast(lang === 'zh' ? '注册成功，欢迎加入 CHIC WINGS' : 'Account created successfully');
+      renderAccount();
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderAccount);
+  else renderAccount();
+  window.addEventListener('cw:langchange', renderAccount);
+</script>
+<script src="atelier-motion.js?v=v1-polish-1" defer></script>
+</body>
+</html>

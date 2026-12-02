@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="site-shell.js?v=back-navigation-1"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Certificates & Compliance | CHIC WINGS</title>
+  <link rel="icon" href="assets/brand/favicon.svg">
+  <link rel="stylesheet" href="chantelle.css?v=snap-exact-1">
+  <link rel="stylesheet" href="atelier.css?v=v1-polish-2">
+</head>
+<body>
+<div id="cw-header"></div>
+
+<main>
+  <section class="page-hero">
+    <nav class="breadcrumb">
+      <a href="chantelle.html" data-en="Home" data-zh="首页">Home</a><span>/</span>
+      <span data-en="Certificates" data-zh="资质证书">Certificates</span>
+    </nav>
+    <h1 data-en="Verified factory certifications." data-zh="工厂与材料认证">Verified factory certifications.</h1>
+    <p data-en="Browse 13 certification, audit and assessment records for the three factories. Open a document to check its scope and dates." data-zh="查阅三家工厂的 13 份认证、审核及评估文件。适用范围和日期以各份原件为准。">Browse 13 certification, audit and assessment records for the three factories. Open a document to check its scope and dates.</p>
+  </section>
+
+  <section class="block block-alt">
+    <div class="subcat-pills" style="justify-content:center;margin-bottom:32px" id="cert-filters">
+      <button type="button" class="pill-btn active" data-cf="all" data-en="All 13 Records" data-zh="全部 13 份文件">All 13 Records</button>
+      <button type="button" class="pill-btn" data-cf="xiamen" data-en="Xiamen, China (7)" data-zh="中国厦门工厂 (7)">Xiamen, China (7)</button>
+      <button type="button" class="pill-btn" data-cf="hunan" data-en="Hunan, China (2)" data-zh="中国湖南工厂 (2)">Hunan, China (2)</button>
+      <button type="button" class="pill-btn" data-cf="bangladesh" data-en="Chattogram, Bangladesh (4)" data-zh="孟加拉吉大港工厂 (4)">Chattogram, Bangladesh (4)</button>
+    </div>
+    <div class="cert-grid" id="cert-grid"></div>
+  </section>
+</main>
+
+<!-- Direct Certificate Image Lightbox Viewer (No PDF redirect) -->
+<div class="cw-modal" id="cert-lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="cert-lightbox-box">
+    <div class="cert-lightbox-head">
+      <div>
+        <span class="cert-code" id="lb-code">BSCI</span>
+        <strong id="lb-title" class="content-title" style="font-size:22px;margin-left:10px;font-weight:500"></strong>
+      </div>
+      <button type="button" class="icon-close" id="lb-close" aria-label="Close">×</button>
+    </div>
+    <div class="cert-lightbox-stage">
+      <img id="lb-img" src="" alt="">
+    </div>
+    <div class="cert-lightbox-foot">
+      <span id="lb-meta"></span>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="pill-btn" id="lb-prev">← Prev</button>
+        <button type="button" class="pill-btn" id="lb-next">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="cw-footer"></div>
+
+<script src="site-data.js?v=verified-info-1"></script>
+<script>
+  let certFilter = 'all';
+  let currentList = [];
+  let activeIdx = 0;
+
+  function recordDate(c,lang) {
+    const label = c.code === 'SMETA' ? (lang === 'zh' ? '审核结束' : 'Audit ended') :
+      c.code.startsWith('Higg') ? (lang === 'zh' ? '评估年度' : 'Assessment year') :
+      (lang === 'zh' ? '原件有效期至' : 'Valid until');
+    return label + ' · ' + c.valid;
+  }
+  function openCertLightbox(idx) {
+    if (!currentList.length) return;
+    activeIdx = (idx + currentList.length) % currentList.length;
+    const c = currentList[activeIdx];
+    const lang = CW.getLang();
+    document.getElementById('lb-code').textContent = c.code;
+    document.getElementById('lb-title').textContent = lang === 'zh' ? c.titleZh : c.titleEn;
+    const img = document.getElementById('lb-img');
+    img.src = c.img;
+    img.alt = lang === 'zh' ? c.titleZh : c.titleEn;
+    document.getElementById('lb-meta').textContent = `${lang === 'zh' ? c.factoryZh : c.factoryEn} · ${recordDate(c,lang)} (${activeIdx + 1} / ${currentList.length})`;
+    document.getElementById('lb-prev').textContent = lang === 'zh' ? '← 上一张' : '← Prev';
+    document.getElementById('lb-next').textContent = lang === 'zh' ? '下一张 →' : 'Next →';
+    const modal = document.getElementById('cert-lightbox');
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeCertLightbox() {
+    const modal = document.getElementById('cert-lightbox');
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
+  function renderCerts() {
+    if (!window.CW || !window.CW_DATA) return;
+    const lang = CW.getLang();
+    currentList = certFilter === 'all' ? CW_DATA.certificates : CW_DATA.certificates.filter(c => c.factory === certFilter);
+    document.getElementById('cert-grid').innerHTML = currentList.map((c, idx) => `
+      <button type="button" class="cert-card" data-cert-idx="${idx}">
+        <div style="width:100%">
+          <div class="cert-thumb">
+            <img src="${c.img}" alt="${lang === 'zh' ? c.titleZh : c.titleEn}" loading="lazy">
+          </div>
+          <div class="cert-card-top" style="margin-top:14px">
+            <span class="cert-code">${c.code}</span>
+            <span class="cert-valid">${recordDate(c,lang)}</span>
+          </div>
+          <h4 class="content-title" style="margin-top:10px">${lang === 'zh' ? c.titleZh : c.titleEn}</h4>
+        </div>
+        <div class="cert-card-foot" style="width:100%">
+          <span>${lang === 'zh' ? c.factoryZh : c.factoryEn}</span>
+          <span class="text-link">${lang === 'zh' ? '点击查看大图' : 'View Image'}</span>
+        </div>
+      </button>
+    `).join('');
+  }
+
+  function bootCerts() {
+    renderCerts();
+    document.getElementById('cert-filters')?.addEventListener('click', e => {
+      const btn = e.target.closest('[data-cf]');
+      if (!btn) return;
+      certFilter = btn.getAttribute('data-cf');
+      document.querySelectorAll('#cert-filters .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderCerts();
+    });
+    document.getElementById('cert-grid')?.addEventListener('click', e => {
+      const card = e.target.closest('[data-cert-idx]');
+      if (!card) return;
+      openCertLightbox(parseInt(card.getAttribute('data-cert-idx'), 10));
+    });
+    document.getElementById('lb-close')?.addEventListener('click', closeCertLightbox);
+    document.getElementById('lb-prev')?.addEventListener('click', () => openCertLightbox(activeIdx - 1));
+    document.getElementById('lb-next')?.addEventListener('click', () => openCertLightbox(activeIdx + 1));
+    document.getElementById('cert-lightbox')?.addEventListener('click', e => {
+      if (e.target.id === 'cert-lightbox') closeCertLightbox();
+    });
+    document.addEventListener('keydown', e => {
+      const open = document.getElementById('cert-lightbox')?.classList.contains('open');
+      if (!open) return;
+      if (e.key === 'Escape') closeCertLightbox();
+      else if (e.key === 'ArrowLeft') openCertLightbox(activeIdx - 1);
+      else if (e.key === 'ArrowRight') openCertLightbox(activeIdx + 1);
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootCerts);
+  else bootCerts();
+  window.addEventListener('cw:langchange', renderCerts);
+</script>
+<script src="atelier-motion.js?v=v1-polish-1" defer></script>
+</body>
+</html>

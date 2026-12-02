@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="site-shell.js?v=back-navigation-1"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Journal & Insights | CHIC WINGS</title>
+  <link rel="icon" href="assets/brand/favicon.svg">
+  <link rel="stylesheet" href="chantelle.css?v=snap-exact-1">
+  <link rel="stylesheet" href="atelier.css?v=v1-polish-2">
+</head>
+<body>
+<div id="cw-header"></div>
+
+<main id="blog-main"></main>
+
+<div id="cw-footer"></div>
+
+<script src="site-data.js?v=verified-info-1"></script>
+<script>
+  let activeCat = 'all';
+
+  function renderBlog() {
+    const lang = CW.getLang();
+    const sp = new URLSearchParams(location.search);
+    const slug = sp.get('post');
+    const root = document.getElementById('blog-main');
+
+    if (slug) {
+      const post = CW_DATA.blogs.find(b => b.slug === slug) || CW_DATA.blogs[0];
+      const title = lang === 'zh' ? post.titleZh : post.titleEn;
+      const body = lang === 'zh' ? post.bodyZh : post.bodyEn;
+      document.title = `${title} | CHIC WINGS Journal`;
+      root.innerHTML = `
+        <section class="page-hero">
+          <nav class="breadcrumb">
+            <a href="chantelle.html">${lang === 'zh' ? '首页' : 'Home'}</a><span>/</span>
+            <a href="blog.html">${lang === 'zh' ? '品牌日志' : 'Journal'}</a><span>/</span>
+            <span>${lang === 'zh' ? post.catZh : post.catEn}</span>
+          </nav>
+          <div style="max-width:860px">
+            <p class="tag">${lang === 'zh' ? post.catZh : post.catEn} · ${post.date} · ${lang === 'zh' ? post.readTimeZh : post.readTimeEn}</p>
+            <h1 class="article-title content-title" style="margin-top:12px;font-size:clamp(34px,4vw,56px)">${title}</h1>
+          </div>
+        </section>
+        <article class="block" style="max-width:880px;margin:0 auto">
+          <figure style="margin-bottom:32px;background:var(--card)">
+            <img src="${post.image}" alt="${title}" style="width:100%;max-height:500px;aspect-ratio:16/10;object-fit:cover">
+          </figure>
+          <div style="display:grid;gap:20px;font-size:16.5px;line-height:1.85;color:var(--ink)">
+            ${body.map(p => `<p>${p}</p>`).join('')}
+          </div>
+          <div style="margin-top:44px;padding-top:28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
+            <a class="btn-secondary" href="blog.html">← ${lang === 'zh' ? '返回日志列表' : 'Back to Journal'}</a>
+            <a class="btn-primary" href="contact.html">${lang === 'zh' ? '咨询本篇工艺与打样' : 'Discuss This Topic With Our Team'}</a>
+          </div>
+        </article>
+      `;
+      return;
+    }
+
+    document.title = lang === 'zh' ? '品牌日志 | CHIC WINGS' : 'Journal & Insights | CHIC WINGS';
+    const cats = [
+      { id: 'all', en: 'All Articles', zh: '全部文章' },
+      { id: 'craft', en: 'Materials & Craft', zh: '面料与工艺' },
+      { id: 'supply-chain', en: 'Supply Chain', zh: '供应链与工厂' },
+      { id: 'sustainability', en: 'Sustainability', zh: '可持续发展' },
+      { id: 'trends', en: 'Industry Trends', zh: '流行趋势' }
+    ];
+    const posts = activeCat === 'all' ? CW_DATA.blogs : CW_DATA.blogs.filter(b => b.category === activeCat);
+
+    root.innerHTML = `
+      <section class="page-hero">
+        <nav class="breadcrumb">
+          <a href="chantelle.html">${lang === 'zh' ? '首页' : 'Home'}</a><span>/</span>
+          <span>${lang === 'zh' ? '品牌日志' : 'Journal'}</span>
+        </nav>
+        <h1>${lang === 'zh' ? '华翼行业洞察与工艺日志' : 'Journal & Manufacturing Insights'}</h1>
+        <p>${lang === 'zh' ? '聚焦内衣版型研发、无痕贴合工艺、国际可持续合规及欧美市场趋势。' : 'Notes from our Xiamen and Chattogram workrooms on intimate apparel engineering, sustainable compliance and seasonal market direction.'}</p>
+      </section>
+      <section class="block">
+        <div class="subcat-pills" id="blog-pills">
+          ${cats.map(c => `<button type="button" class="pill-btn ${activeCat === c.id ? 'active' : ''}" data-bc="${c.id}">${lang === 'zh' ? c.zh : c.en}</button>`).join('')}
+        </div>
+        <div class="blog-grid">
+          ${posts.map(b => `
+            <a class="blog-card" href="blog.html?post=${b.slug}">
+              <div class="blog-card-img"><img src="${b.image}" alt="${lang === 'zh' ? b.titleZh : b.titleEn}" loading="lazy"></div>
+              <div class="blog-card-meta"><span>${lang === 'zh' ? b.catZh : b.catEn}</span><span>·</span><span>${b.date}</span><span>·</span><span>${lang === 'zh' ? b.readTimeZh : b.readTimeEn}</span></div>
+              <h3 class="content-title">${lang === 'zh' ? b.titleZh : b.titleEn}</h3>
+              <p>${lang === 'zh' ? b.excerptZh : b.excerptEn}</p>
+            </a>
+          `).join('')}
+        </div>
+      </section>
+    `;
+
+    document.getElementById('blog-pills')?.addEventListener('click', e => {
+      const btn = e.target.closest('[data-bc]');
+      if (!btn) return;
+      activeCat = btn.getAttribute('data-bc');
+      renderBlog();
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', renderBlog);
+  else renderBlog();
+  window.addEventListener('cw:langchange', renderBlog);
+</script>
+<script src="atelier-motion.js?v=v1-polish-1" defer></script>
+</body>
+</html>
