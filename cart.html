@@ -6,11 +6,11 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/jakarta-regular.woff2" crossorigin>
   <script>(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='zh'||(!q&&localStorage.getItem('cw_lang_v1')==='zh')){['assets/fonts/zcool-xiaowei.woff2','assets/fonts/noto-sans-sc-site.woff2'].forEach(function(h){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href=h;document.head.appendChild(l);});}}catch(e){}})();</script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Sample Bag | CHIC WINGS</title>
+  <title>Bag | CHIC WINGS</title>
   <link rel="icon" href="assets/brand/favicon.svg">
-  <link rel="stylesheet" href="chantelle.css?v=fast-1">
+  <link rel="stylesheet" href="chantelle.css?v=partners-8">
   <link rel="stylesheet" href="atelier.css?v=fast-1">
-  <script src="site-shell.js?v=fast-1"></script>
+  <script src="site-shell.js?v=brand-name-1"></script>
 </head>
 <body>
 <div id="cw-header"></div>
@@ -19,10 +19,10 @@
   <section class="page-hero">
     <nav class="breadcrumb">
       <a href="chantelle.html" data-en="Home" data-zh="首页">Home</a><span>/</span>
-      <span data-en="Sample Bag" data-zh="样衣购物袋">Sample Bag</span>
+      <span data-en="Bag" data-zh="购物袋">Bag</span>
     </nav>
-    <h1 data-en="Your sample bag" data-zh="您的样衣购物袋">Your sample bag</h1>
-    <p data-en="Review selected sample styles, colors and sizes before checkout or converting to a bulk inquiry." data-zh="确认所选样衣款式、颜色与尺码，可在线直接支付打样费或转为大货询盘。">Review selected sample styles, colors and sizes before checkout or converting to a bulk inquiry.</p>
+    <h1 data-en="Your bag" data-zh="您的购物袋">Your bag</h1>
+    <p data-en="Review selected styles, colors and sizes before checkout or requesting a bulk quote." data-zh="确认所选款式、颜色与尺码，可继续结算或提交大货询盘。">Review selected styles, colors and sizes before checkout or requesting a bulk quote.</p>
   </section>
 
   <section class="block" id="cart-page-root"></section>
@@ -30,7 +30,7 @@
 
 <div id="cw-footer"></div>
 
-<script src="site-data.js?v=verified-info-1"></script>
+<script src="site-data.js?v=partners-8"></script>
 <script>
   function renderCartPage() {
     const lang = CW.getLang();
@@ -40,8 +40,8 @@
     if (!cart.length) {
       root.innerHTML = `
         <div class="panel-card" style="max-width:620px;margin:0 auto;text-align:center;padding:56px 24px">
-          <h2 style="font-size:36px">${lang === 'zh' ? '购物袋暂无样衣' : 'Your sample bag is empty'}</h2>
-          <p style="color:var(--ink-muted);margin:12px 0 24px">${lang === 'zh' ? '前往产品中心挑选款式，支持 7–10 天快速发样。' : 'Explore our 7 intimate apparel categories to add fit samples to your bag.'}</p>
+          <h2 style="font-size:36px">${lang === 'zh' ? '购物袋暂无商品' : 'Your bag is empty'}</h2>
+          <p style="color:var(--ink-muted);margin:12px 0 24px">${lang === 'zh' ? '前往产品中心挑选款式。' : 'Explore our 7 intimate apparel categories to add styles to your bag.'}</p>
           <a class="btn-primary" href="catalog.html">${lang === 'zh' ? '浏览产品中心' : 'Explore Catalog'}</a>
         </div>
       `;
@@ -92,14 +92,14 @@
         <div class="panel-card" style="position:sticky;top:124px">
           <h3 style="font-family:var(--serif);font-size:28px;margin-bottom:18px">${lang === 'zh' ? '订单汇总' : 'Order Summary'}</h3>
           <div style="display:grid;gap:12px;font-size:14.5px;padding-bottom:16px;border-bottom:1px solid var(--line)">
-            <div style="display:flex;justify-content:space-between"><span style="color:var(--ink-muted)">${lang === 'zh' ? '样衣小计' : 'Sample Subtotal'}</span><strong>$${subtotal}</strong></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--ink-muted)">${lang === 'zh' ? '商品小计' : 'Subtotal'}</span><strong>$${subtotal}</strong></div>
             <div style="display:flex;justify-content:space-between"><span style="color:var(--ink-muted)">${lang === 'zh' ? '国际运费' : 'Freight'}</span><strong>${lang === 'zh' ? '另行报价' : 'To be quoted'}</strong></div>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 22px">
             <span style="font-size:13px;letter-spacing:.08em;text-transform:uppercase">${lang === 'zh' ? '预估合计' : 'Estimated Total'}</span>
             <strong style="font-family:var(--serif);font-size:32px">$${subtotal}</strong>
           </div>
-          <p style="font-size:12.5px;color:var(--ink-soft);margin-bottom:18px">${lang === 'zh' ? '样衣价格仅供展示，最终价格及运费由业务团队确认。' : 'Sample prices are illustrative. Final pricing and freight are subject to quotation.'}</p>
+          <p style="font-size:12.5px;color:var(--ink-soft);margin-bottom:18px">${lang === 'zh' ? '页面价格仅供展示，最终价格及运费由业务团队确认。' : 'Prices are illustrative. Final pricing and freight are subject to quotation.'}</p>
           <a class="btn-primary" href="checkout.html" style="width:100%">${lang === 'zh' ? '前往结算与支付' : 'Proceed to Checkout'}</a>
         </div>
       </div>

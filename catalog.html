@@ -8,9 +8,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Catalog | CHIC WINGS</title>
   <link rel="icon" href="assets/brand/favicon.svg">
-  <link rel="stylesheet" href="chantelle.css?v=fast-1">
+  <link rel="stylesheet" href="chantelle.css?v=partners-8">
   <link rel="stylesheet" href="atelier.css?v=fast-1">
-  <script src="site-shell.js?v=fast-1"></script>
+  <script src="site-shell.js?v=brand-name-1"></script>
 </head>
 <body>
 <div id="cw-header">
@@ -30,7 +30,7 @@
   </section>
 
   <section class="catalog-wrap">
-    <p class="tag" style="margin-bottom:12px" data-en="Preview styles · indicative sample prices" data-zh="款式预览 · 样衣价格待确认">Preview styles · indicative sample prices</p>
+    <p class="tag" style="margin-bottom:12px" data-en="Preview styles · indicative prices" data-zh="款式预览 · 价格待确认">Preview styles · indicative prices</p>
     <!-- Category & Subcategory Pills -->
     <div class="subcat-pills" id="cat-pills"></div>
     <div class="subcat-pills" id="subcat-pills" style="display:none;margin-top:-12px"></div>
@@ -54,8 +54,8 @@
         </select>
         <select class="filter-select" id="f-sort" aria-label="Sort styles">
           <option value="featured" data-en="Sort: Featured" data-zh="排序：精选推荐">Sort: Featured</option>
-          <option value="price-asc" data-en="Sample Price: Low to High" data-zh="样衣价格：由低到高">Sample Price: Low to High</option>
-          <option value="price-desc" data-en="Sample Price: High to Low" data-zh="样衣价格：由高到低">Sample Price: High to Low</option>
+          <option value="price-asc" data-en="Price: Low to High" data-zh="价格：由低到高">Price: Low to High</option>
+          <option value="price-desc" data-en="Price: High to Low" data-zh="价格：由高到低">Price: High to Low</option>
           <option value="moq-asc" data-en="MOQ: Lowest First" data-zh="起订量：由低到高">MOQ: Lowest First</option>
         </select>
         <button type="button" class="pill-btn" id="f-reset" style="display:none" data-en="Clear Filters" data-zh="重置筛选">Clear Filters</button>
@@ -70,7 +70,7 @@
 
 <div id="cw-footer"></div>
 
-<script src="site-data.js?v=verified-info-1"></script>
+<script src="site-data.js?v=partners-8"></script>
 <script>
   const state = {
     category: 'all',
@@ -165,7 +165,7 @@
       if (state.sub === 'kids-underwear') {
         grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:64px 24px;background:var(--paper);border:1px solid var(--line)">
           <p class="tag">${lang === 'zh' ? '童装内衣 · OEM / ODM 定制开发' : "Kids' Underwear · OEM / ODM Program"}</p>
-          <h3 style="font-family:var(--serif);font-size:32px;margin:10px 0 12px">${lang === 'zh' ? '童装系列实拍图即将上线' : 'Line Sheet & Samples Available on Request'}</h3>
+          <h3 style="font-family:var(--serif);font-size:32px;margin:10px 0 12px">${lang === 'zh' ? '童装系列实拍图即将上线' : 'Line Sheet Available on Request'}</h3>
           <p style="color:var(--ink-muted);max-width:560px;margin:0 auto 22px;font-size:14.5px;line-height:1.7">${lang === 'zh' ? '我们于厦门与孟加拉基地长期承接欧美标准童装有机棉内裤及家居套装（中国 1,000 件起订，孟加拉 3,000 件起订）。欢迎直接联系获取童装电子画册与样衣。' : 'Our China and Bangladesh facilities manufacture OEKO-TEX® Class I & GOTS organic cotton kids\' underwear multipacks (China MOQ 1,000 pcs · Bangladesh MOQ 3,000 pcs). Contact our team for the full kids\' line sheet.'}</p>
           <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
             <a class="btn-primary" href="contact.html?style=Kids%20Underwear">${lang === 'zh' ? '索取童装画册与打样' : "Request Kids' Line Sheet"}</a>

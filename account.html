@@ -8,9 +8,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Account & Sign In | CHIC WINGS</title>
   <link rel="icon" href="assets/brand/favicon.svg">
-  <link rel="stylesheet" href="chantelle.css?v=fast-1">
+  <link rel="stylesheet" href="chantelle.css?v=partners-8">
   <link rel="stylesheet" href="atelier.css?v=fast-1">
-  <script src="site-shell.js?v=fast-1"></script>
+  <script src="site-shell.js?v=brand-name-1"></script>
 </head>
 <body>
 <div id="cw-header"></div>
@@ -19,7 +19,7 @@
 
 <div id="cw-footer"></div>
 
-<script src="site-data.js?v=verified-info-1"></script>
+<script src="site-data.js?v=partners-8"></script>
 <script>
   let authTab = 'login';
 
@@ -47,7 +47,7 @@
 
         <section class="block" style="display:grid;gap:48px">
           <div>
-            <h2 style="font-size:36px;margin-bottom:18px">${lang === 'zh' ? '样衣订单记录' : 'Sample Order History'}</h2>
+            <h2 style="font-size:36px;margin-bottom:18px">${lang === 'zh' ? '订单记录' : 'Order History'}</h2>
             ${orders.length ? `
               <div style="display:grid;gap:14px">
                 ${orders.map(o => `
@@ -55,7 +55,7 @@
                     <div>
                       <span class="cert-code">${o.id}</span>
                       <strong style="margin-left:10px">${o.date}</strong>
-                      <p style="font-size:13.5px;color:var(--ink-muted);margin-top:6px">${o.items.length} ${lang === 'zh' ? '项样衣' : 'items'} · ${o.paymentMethod}${o.shippingMethod ? " · " + o.shippingMethod : ""}</p>
+                      <p style="font-size:13.5px;color:var(--ink-muted);margin-top:6px">${o.items.length} ${lang === 'zh' ? '项商品' : 'items'} · ${o.paymentMethod}${o.shippingMethod ? " · " + o.shippingMethod : ""}</p>
                     </div>
                     <div style="text-align:right">
                       <strong style="font-family:var(--serif);font-size:26px">$${o.total}</strong>
@@ -64,7 +64,7 @@
                   </div>
                 `).join('')}
               </div>
-            ` : `<div class="panel-card"><p style="color:var(--ink-muted)">${lang === 'zh' ? '您还没有提交过样衣订单。' : 'You have not placed any sample orders yet.'}</p><a class="btn-secondary" href="catalog.html" style="margin-top:14px">${lang === 'zh' ? '浏览产品中心' : 'Browse Catalog'}</a></div>`}
+            ` : `<div class="panel-card"><p style="color:var(--ink-muted)">${lang === 'zh' ? '您还没有提交过订单。' : 'You have not placed any orders yet.'}</p><a class="btn-secondary" href="catalog.html" style="margin-top:14px">${lang === 'zh' ? '浏览产品中心' : 'Browse Catalog'}</a></div>`}
           </div>
 
           <div>
@@ -141,9 +141,9 @@
             </div>
             <div style="padding:26px 28px">
               <p class="tag">${lang === 'zh' ? '会员专属权益' : 'Buyer Account Benefits'}</p>
-              <h3 style="font-family:var(--serif);font-size:28px;margin:10px 0 14px">${lang === 'zh' ? '高效管理选款与样衣订单' : 'Streamline your seasonal sourcing'}</h3>
+              <h3 style="font-family:var(--serif);font-size:28px;margin:10px 0 14px">${lang === 'zh' ? '高效管理选款与订单' : 'Streamline your seasonal sourcing'}</h3>
               <ul style="display:grid;gap:10px;font-size:13.5px;color:var(--ink-muted);line-height:1.6">
-                <li>✓ ${lang === 'zh' ? '整理样衣订单并向业务团队询价' : 'Prepare a sample order for quotation'}</li>
+                <li>✓ ${lang === 'zh' ? '整理订单并向业务团队询价' : 'Prepare an order for quotation'}</li>
                 <li>✓ ${lang === 'zh' ? '收藏心仪款号，一键生成大货询盘清单' : 'Save styles across sessions to build seasonal assortments'}</li>
                 <li>✓ ${lang === 'zh' ? '查阅三家工厂的 13 份认证与审核文件' : 'View all 13 factory certifications and audit records'}</li>
                 <li>✓ ${lang === 'zh' ? '支持 T/T 汇款与 L/C 信用证贸易结算条款' : 'Trade payment by T/T or L/C'}</li>

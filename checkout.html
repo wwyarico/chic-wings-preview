@@ -8,12 +8,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Checkout & Payment | CHIC WINGS</title>
   <link rel="icon" href="assets/brand/favicon.svg">
-  <link rel="stylesheet" href="chantelle.css?v=fast-1">
+  <link rel="stylesheet" href="chantelle.css?v=partners-8">
   <link rel="stylesheet" href="assets/phone/phone.css">
   <script src="assets/phone/libphonenumber-max.js"></script>
   <script src="phone-field.js"></script>
   <link rel="stylesheet" href="atelier.css?v=fast-1">
-  <script src="site-shell.js?v=fast-1"></script>
+  <script src="site-shell.js?v=brand-name-1"></script>
 </head>
 <body>
 <div id="cw-header"></div>
@@ -22,7 +22,7 @@
   <section class="page-hero">
     <nav class="breadcrumb">
       <a href="chantelle.html" data-en="Home" data-zh="首页">Home</a><span>/</span>
-      <a href="cart.html" data-en="Sample Bag" data-zh="样衣购物袋">Sample Bag</a><span>/</span>
+      <a href="cart.html" data-en="Bag" data-zh="购物袋">Bag</a><span>/</span>
       <span data-en="Checkout & Payment" data-zh="结算与支付">Checkout &amp; Payment</span>
     </nav>
     <h1 data-en="Checkout & Payment" data-zh="结算与支付">Checkout &amp; Payment</h1>
@@ -34,7 +34,7 @@
 
 <div id="cw-footer"></div>
 
-<script src="site-data.js?v=verified-info-1"></script>
+<script src="site-data.js?v=partners-8"></script>
 <script>
 
   function renderCheckout() {
@@ -46,8 +46,8 @@
     if (!cart.length) {
       root.innerHTML = `
         <div class="panel-card" style="max-width:620px;margin:0 auto;text-align:center;padding:56px 24px">
-          <h2 style="font-size:34px">${lang === 'zh' ? '购物袋为空，请先添加样衣' : 'Your bag is empty'}</h2>
-          <p style="color:var(--ink-muted);margin:12px 0 24px">${lang === 'zh' ? '前往产品中心添加样衣款式后即可结算。' : 'Add sample styles from the catalog before proceeding to payment.'}</p>
+          <h2 style="font-size:34px">${lang === 'zh' ? '购物袋为空，请先添加商品' : 'Your bag is empty'}</h2>
+          <p style="color:var(--ink-muted);margin:12px 0 24px">${lang === 'zh' ? '前往产品中心添加商品后即可结算。' : 'Add styles from the catalog before proceeding to payment.'}</p>
           <a class="btn-primary" href="catalog.html">${lang === 'zh' ? '前往产品中心' : 'Browse Catalog'}</a>
         </div>
       `;
@@ -133,9 +133,9 @@
         <div class="panel-card checkout-summary">
           <h3 style="font-family:var(--serif);font-size:28px;margin-bottom:18px">${lang === 'zh' ? '结算清单' : 'Order Summary'}</h3>
           <div style="display:grid;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--line)">${summaryRows}</div>
-          <p style="margin:18px 0;color:var(--ink-muted)">${lang === 'zh' ? '样衣价格为展示用参考价。最终报价及运费由业务团队确认。' : 'Sample prices are illustrative. Final pricing and freight are subject to quotation.'}</p>
+          <p style="margin:18px 0;color:var(--ink-muted)">${lang === 'zh' ? '页面价格为展示用参考价。最终报价及运费由业务团队确认。' : 'Prices are illustrative. Final pricing and freight are subject to quotation.'}</p>
           <button type="submit" class="btn-primary" style="width:100%">
-            ${lang === 'zh' ? '保存样衣订单草稿' : 'Save sample order draft'}
+            ${lang === 'zh' ? '保存订单草稿' : 'Save order draft'}
           </button>
         </div>
       </form>

@@ -440,16 +440,16 @@ window.CW_DATA = {
       titleEn: 'Sourcing in China and Bangladesh: Factory Capacity and Minimum Orders',
       titleZh: '中国与孟加拉采购指南：工厂产能与起订量',
       excerptEn: 'How our 34,300 m² footprint across Xiamen, Hunan and Chattogram lets international buyers match each collection tier to the optimal production line.',
-      excerptZh: '华翼轻纺 34,300 ㎡ 跨国三大厂区布局，如何帮助全球品牌按款式复杂度与起订量匹配最优产线。',
+      excerptZh: 'CHIC WINGS 34,300 ㎡ 跨国三大厂区布局，如何帮助全球品牌按款式复杂度与起订量匹配最优产线。',
       bodyEn: [
         'Global intimate apparel buyers rarely have a single sourcing need. Fashion-forward lace sets, sculpted swimwear and complex activewear demand rapid textile development, small MOQs (500–1,000 pcs/color) and close proximity to specialty trim mills in China.',
         'The Chattogram factory in Bangladesh covers 20,000 m² and has a monthly capacity of 1.5 million pieces.',
-        'Because design, tech-pack engineering and pattern grading are unified under one XiaMen Chic Wings Innovation team, buyers enjoy consistent fit standards across all three factories without managing separate vendors.'
+        'Because design, tech-pack engineering and pattern grading are unified under one CHIC WINGS team, buyers enjoy consistent fit standards across all three factories without managing separate vendors.'
       ],
       bodyZh: [
         '全球内衣与贴身服饰买手的采购需求从来不是单一的：时尚蕾丝套装、立体剪裁泳装及复杂工艺运动文胸，更依赖中国完善的辅料供应链、快速开发能力以及 500–1,000 件的灵活起订量。',
         '孟加拉吉大港工厂面积为 20,000 ㎡，月产能为 150 万件。',
-        '由于版型工程、工艺单标准与品质体系由华翼轻纺总部统一管控，客户只需对接一个团队，即可在三大厂区间灵活调配产能，保持完全一致的尺码与品质标准。'
+        '由于版型工程、工艺单标准与品质体系由 CHIC WINGS 总部统一管控，客户只需对接一个团队，即可在三大厂区间灵活调配产能，保持完全一致的尺码与品质标准。'
       ]
     },
     {
@@ -462,7 +462,7 @@ window.CW_DATA = {
       readTimeZh: '阅读约 4 分钟',
       image: 'assets/journal/certification-records.webp',
       titleEn: 'Verified Compliance: Inside Our OEKO-TEX® STeP, GOTS & GRS Certified Supply Chain',
-      titleZh: '从面料到工厂的全链路认证：解读华翼 OEKO-TEX® STeP、GOTS 与 GRS 体系',
+      titleZh: '从面料到工厂的全链路认证：解读 CHIC WINGS OEKO-TEX® STeP、GOTS 与 GRS 体系',
       excerptEn: 'A guide to reading the scope and dates on our factory certificates and audit reports.',
       excerptZh: '如何查阅工厂认证及审核文件的适用范围与日期。',
       bodyEn: [
@@ -488,7 +488,7 @@ window.CW_DATA = {
       titleEn: 'AW26/SS27 Intimates & Resort Direction: Sculpted Swim, Sheer Mesh & Botanical Tones',
       titleZh: 'AW26/SS27 内衣趋势洞察：瑞士波点薄纱、精致动物纹与植物绿调',
       excerptEn: 'Key fabrications, hardware details and color palettes emerging from our design studio for European and North American collections.',
-      excerptZh: '华翼设计研发中心结合欧美市场反馈，梳理新一季最受关注的网纱结构、金属配件与色彩方向。',
+      excerptZh: 'CHIC WINGS 设计研发中心结合欧美市场反馈，梳理新一季最受关注的网纱结构、金属配件与色彩方向。',
       bodyEn: [
         'Sheer Swiss-dot tulle paired with narrow satin elastic bindings continues to lead contemporary lingerie assortments. Rather than heavy padding, buyers are requesting breathable wire-free triangles and sculpted demi-cups that highlight natural silhouettes.',
         'In prints, muted espresso leopard and botanical florals are replacing high-contrast neon patterns—offering timeless shelf appeal that pairs effortlessly with garnet, noir and warm ivory basics.',
@@ -509,19 +509,19 @@ window.CW_DATA = {
       readTimeEn: '5 min read',
       readTimeZh: '阅读约 5 分钟',
       image: 'assets/journal/sleepwear-sampling.webp',
-      titleEn: 'Preparing a Tech Pack for a Sleepwear or Lingerie Fit Sample',
+      titleEn: 'Preparing a Tech Pack for Sleepwear or Lingerie Prototypes',
       titleZh: '打样准备：如何整理睡衣与内衣的工艺资料',
       excerptEn: 'A practical checklist covering BOM specs, greige fabric availability, color standards and size grading for faster lingerie development.',
       excerptZh: '从 BOM 清单、坯布库存、对色标准到尺码放码，一份帮助内衣品牌大幅提速打样周期的实操清单。',
       bodyEn: [
-        'When greige fabric is available in our Xiamen material library, Chic Wings completes fit samples in substitute colors within 7–10 days, and requested lab-dip colors or custom prints within 15–21 days.',
+        'When greige fabric is available in our Xiamen material library, CHIC WINGS completes fit prototypes in substitute colors within 7–10 days, and requested lab-dip colors or custom prints within 15–21 days.',
         'To hit that timeline on the first try, share: (1) a reference garment or flat sketch with key seam callouts, (2) target fabric GSM and fiber content, (3) base size measurements (e.g., Size M or 34B), and (4) target retail price or MOQ tier.',
         'No full tech pack yet? Our in-house IDM (Innovation Design Manufacturing) team can translate a moodboard or physical reference directly into production-ready patterns.'
       ],
       bodyZh: [
-        '在有现货坯布的前提下，华翼厦门打样中心可在 7–10 天内完成替代色版型样衣，15–21 天内完成指定染缸色或定制印花样衣。',
+        '在有现货坯布的前提下，CHIC WINGS 厦门打样中心可在 7–10 天内完成替代色版型样衣，15–21 天内完成指定染缸色或定制印花样衣。',
         '为了首版即精准到位，建议提供：① 参考实样或标明车缝细节的款式图；② 目标面料克重与成分；③ 基础码尺寸表（如 M 码或 34B）；④ 目标起订量及市场定位。',
-        '如果尚未整理完整工艺单，华翼内部 IDM（创新设计制造）团队也可根据灵感图或参考成衣，协助完成全套制版与面辅料匹配。'
+        '如果尚未整理完整工艺单，CHIC WINGS 的 IDM（创新设计制造）团队也可根据灵感图或参考成衣，协助完成全套制版与面辅料匹配。'
       ]
     },
     {
@@ -549,27 +549,13 @@ window.CW_DATA = {
   ],
 
   partners: [
-    { name: 'U.S. Polo Assn.', src: 'assets/partner-marks/polo.svg' },
-    { name: 'Parah', src: 'assets/partner-marks/parah.svg' },
-    { name: 'Yamamay', src: 'assets/partner-marks/yamamay.svg' },
-    { name: 'Moschino', src: 'assets/partner-marks/moschino.svg' },
-    { name: 'Aéropostale', src: 'assets/partner-marks/aero.svg' },
-    { name: 'Femina', src: 'assets/partner-marks/femina.png' },
-    { name: 'Coop', src: 'assets/partner-marks/coop.png' },
-    { name: 'Bikkembergs', src: 'assets/partner-marks/bikkemberg.svg' },
-    { name: 'Perofil', src: 'assets/partner-marks/perofil.svg' },
-    { name: 'Pierre Cardin', src: 'assets/partner-marks/pierre.svg' },
-    { name: 'Danish Endurance', src: 'assets/partner-marks/danish.svg' },
-    { name: 'Chiara Ferragni', src: 'assets/partner-marks/chiara-eye.png' },
-    { name: 'Just Cavalli', src: 'assets/partner-marks/just-word.png' },
-    { name: 'Juventus', src: 'assets/partner-marks/juve.svg' },
-    { name: 'Indefini', src: 'assets/partner-marks/indefini.png' },
-    { name: 'Cagi', src: 'assets/partner-marks/cagi.svg' },
-    { name: 'Gloria Jeans', src: 'assets/partner-marks/gloria.svg' },
-    { name: 'Liabel', src: 'assets/partner-marks/liabel.svg' },
-    { name: 'Henderson', src: 'assets/partner-marks/henderson-pl.svg' },
-    { name: 'Pull&Bear', src: 'assets/partner-marks/pullbear.svg' },
-    { name: 'Atlantic', src: 'assets/partner-marks/atlantic.svg' },
-    { name: 'La Halle', src: 'assets/partner-marks/lahalle.svg' }
+    { name: 'BESTSELLER', src: 'assets/partner-marks/bestseller.png' },
+    { name: 'Delta Galil', src: 'assets/partner-marks/delta-galil.png' },
+    { name: 'GÉMO', src: 'assets/partner-marks/gemo.png' },
+    { name: 'Lounge', src: 'assets/partner-marks/lounge.png' },
+    { name: 'Nayomi', src: 'assets/partner-marks/nayomi.png' },
+    { name: 'OVS', src: 'assets/partner-marks/ovs.png' },
+    { name: 'Zalando', src: 'assets/partner-marks/zalando.png' },
+    { name: 'Yamamay', src: 'assets/partner-marks/yamamay.png' }
   ]
 };

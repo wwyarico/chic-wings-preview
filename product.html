@@ -8,9 +8,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Style Detail | CHIC WINGS</title>
   <link rel="icon" href="assets/brand/favicon.svg">
-  <link rel="stylesheet" href="chantelle.css?v=fast-1">
+  <link rel="stylesheet" href="chantelle.css?v=partners-8">
   <link rel="stylesheet" href="atelier.css?v=fast-1">
-  <script src="site-shell.js?v=fast-1"></script>
+  <script src="site-shell.js?v=brand-name-1"></script>
 </head>
 <body>
 <div id="cw-header">
@@ -38,7 +38,7 @@
     <div class="pdp-info">
       <div class="pdp-sku">CW-2601GLB · Lingerie</div>
       <h1>Garnet Lace Bodysuit</h1>
-      <div class="pdp-price-row"><span class="pdp-price">$38 <small>/ illustrative sample price</small></span><span class="pdp-moq-note">Minimum per colour: China 1,000 · Bangladesh 3,000</span></div>
+      <div class="pdp-price-row"><span class="pdp-price">$38 <small>/ indicative price</small></span><span class="pdp-moq-note">Minimum per colour: China 1,000 · Bangladesh 3,000</span></div>
       <p class="pdp-desc">Engineered with scalloped French-inspired floral lace, crisscrossing satin-finish back straps and a reinforced waist band.</p>
     </div>
   </section>
@@ -75,7 +75,7 @@
 
 <div id="cw-footer"></div>
 
-<script src="site-data.js?v=verified-info-1"></script>
+<script src="site-data.js?v=partners-8"></script>
 <script>
   let currentProduct = null;
   let selectedColorIdx = 0;
@@ -144,14 +144,14 @@
         <div class="pdp-sku">${p.sku} · ${cat ? (lang === 'zh' ? cat.zh : cat.en) : ''}${sub ? ' / ' + (lang === 'zh' ? sub.zh : sub.en) : ''}</div>
         <h1>${name}</h1>
         <div class="pdp-price-row">
-          <span class="pdp-price">$${p.samplePrice} <small style="font-size:13px;font-weight:400;color:var(--ink-soft)">/ ${lang === 'zh' ? '样衣参考价，待报价确认' : 'sample · illustrative price'}</small></span>
+          <span class="pdp-price">$${p.samplePrice} <small style="font-size:13px;font-weight:400;color:var(--ink-soft)">/ ${lang === 'zh' ? '参考价，待报价确认' : 'indicative price'}</small></span>
           <span class="pdp-moq-note">${lang === 'zh' ? `每色起订：中国 ${p.moqChina.toLocaleString()} 件 · 孟加拉 ${p.moqBD.toLocaleString()} 件` : `Minimum per colour: China ${p.moqChina.toLocaleString()} · BD ${p.moqBD.toLocaleString()}`}</span>
         </div>
 
         
 
         <p class="pdp-desc">${desc}</p>
-        <p class="pdp-moq-note">${lang === 'zh' ? '款式参数为展示资料，请在打样前确认成分、尺码、产地与报价。' : 'Preview specifications. Confirm composition, sizing, origin and price before sampling.'}</p>
+        <p class="pdp-moq-note">${lang === 'zh' ? '款式参数为展示资料，请在打样前确认成分、尺码、产地与报价。' : 'Preview specifications. Confirm composition, sizing, origin and price before development.'}</p>
 
         <div class="pdp-option-block">
           <div class="pdp-option-label">
@@ -169,7 +169,7 @@
 
         <div class="pdp-option-block">
           <div class="pdp-option-label">
-            <span>${lang === 'zh' ? '样衣尺码' : 'Sample Size'}</span>
+            <span>${lang === 'zh' ? '尺码' : 'Size'}</span>
             <button type="button" id="open-size-modal" style="background:none;border:0;font-size:11.5px;text-decoration:underline;color:var(--forest);text-transform:none;letter-spacing:0">${lang === 'zh' ? '查看尺码对照表' : 'Size & Grading Guide'}</button>
           </div>
           <div class="pdp-sizes">
@@ -180,7 +180,7 @@
         </div>
 
         <div class="pdp-option-block" style="display:flex;align-items:center;justify-content:space-between">
-          <span class="pdp-option-label" style="margin:0">${lang === 'zh' ? '样衣件数' : 'Sample Quantity'}</span>
+          <span class="pdp-option-label" style="margin:0">${lang === 'zh' ? '数量' : 'Quantity'}</span>
           <div class="qty-box">
             <button type="button" id="pdp-qty-minus">−</button>
             <span id="pdp-qty-val">${sampleQty}</span>
@@ -190,10 +190,10 @@
 
         <div class="pdp-cta-stack">
           <button type="button" class="btn-primary" id="pdp-add-bag" style="width:100%">
-            ${lang === 'zh' ? `加入样衣购物袋 · $${p.samplePrice * sampleQty}` : `Add Sample to Bag · $${p.samplePrice * sampleQty}`}
+            ${lang === 'zh' ? `加入购物袋 · $${p.samplePrice * sampleQty}` : `Add to Bag · $${p.samplePrice * sampleQty}`}
           </button>
           <button type="button" class="btn-secondary" id="pdp-buy-now" style="width:100%">
-            ${lang === 'zh' ? '立即结算样衣订单' : 'Order Sample Now (Direct Checkout)'}
+            ${lang === 'zh' ? '立即下单' : 'Order Now'}
           </button>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
             <a class="btn-secondary" href="contact.html?style=${encodeURIComponent(p.sku + ' ' + p.nameEn)}">${lang === 'zh' ? '提交大货询盘' : 'Request Bulk Quote'}</a>
@@ -210,9 +210,9 @@
             </div>
           </details>
           <details>
-            <summary>${lang === 'zh' ? '打样与大货周期' : 'Sample & Production Lead Time'}</summary>
+            <summary>${lang === 'zh' ? '打样与大货周期' : 'Development & Production Lead Time'}</summary>
             <div>
-              <p>${lang === 'zh' ? '有现货坯布且品质符合要求时，替代色通常为 7–10 天，指定颜色及印花通常为 15–21 天。' : 'With greige fabric available and the specified quality, samples normally take 7–10 days in substitute colours or 15–21 days in the requested colours and prints.'}</p>
+              <p>${lang === 'zh' ? '有现货坯布且品质符合要求时，替代色通常为 7–10 天，指定颜色及印花通常为 15–21 天。' : 'With greige fabric available and the specified quality, prototypes normally take 7–10 days in substitute colours or 15–21 days in the requested colours and prints.'}</p>
               <p>${lang === 'zh' ? '自收到订单起，首单通常为 90 天，翻单通常为 75 天。生产基地：' + p.origin : 'Typical bulk lead time from order receipt: 90 days for new orders / 75 days for repeats. Origin: ' + p.origin}</p>
             </div>
           </details>

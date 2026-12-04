@@ -36,7 +36,7 @@
       about: 'About',
       factories: 'Factories',
       certificates: 'Certificates',
-      journal: 'Journal',
+      journal: 'Blog',
       contact: 'Contact',
       tradeEnquiries: 'Trade Enquiries',
       search: 'Search',
@@ -44,29 +44,29 @@
       account: 'Account',
       signIn: 'Sign In',
       bag: 'Bag',
-      sampleBag: 'Sample Bag',
-      emptyBag: 'Your sample bag is currently empty.',
+      sampleBag: 'Bag',
+      emptyBag: 'Your bag is currently empty.',
       browseCatalog: 'Explore Collection',
-      subtotal: 'Sample Subtotal',
-      shippingNote: 'Final sample prices and freight are subject to quotation.',
+      subtotal: 'Subtotal',
+      shippingNote: 'Final prices and freight are subject to quotation.',
       viewBag: 'View Full Bag',
       checkout: 'Proceed to Checkout',
       remove: 'Remove',
-      quickAdd: 'Quick Add Sample',
-      addedToBag: 'Added to your sample bag',
+      quickAdd: 'Quick Add to Bag',
+      addedToBag: 'Added to your bag',
       moqLabel: 'MOQ',
       footerAbout: 'Intimate apparel development & OEM/ODM manufacturing across Xiamen, Hunan and Chattogram since 2002.',
       footerCatalog: 'Catalog',
       footerCompany: 'Company',
       footerService: 'Buyer Services',
-      footerAboutUs: 'About Chic Wings',
+      footerAboutUs: 'About CHIC WINGS',
       footerFactories: 'Our 3 Factories',
       footerCerts: 'Certificates Gallery',
       footerSourcing: 'Sourcing Guide',
       footerAccount: 'Buyer Account',
-      footerCart: 'Sample Bag',
+      footerCart: 'Bag',
       footerCheckout: 'Checkout & Payment',
-      footerRights: 'XiaMen Chic Wings Innovation Co.ltd · All rights reserved.'
+      footerRights: 'CHIC WINGS · All rights reserved.'
     },
     zh: {
       home: '首页',
@@ -87,29 +87,29 @@
       account: '我的账户',
       signIn: '登录 / 注册',
       bag: '购物袋',
-      sampleBag: '样衣购物袋',
-      emptyBag: '您的样衣购物袋目前为空。',
+      sampleBag: '购物袋',
+      emptyBag: '您的购物袋目前为空。',
       browseCatalog: '浏览产品中心',
-      subtotal: '样衣小计',
-      shippingNote: '最终样衣价格及国际运费由业务团队确认。',
+      subtotal: '商品小计',
+      shippingNote: '最终价格及国际运费由业务团队确认。',
       viewBag: '查看购物袋',
       checkout: '前往结算支付',
       remove: '移除',
-      quickAdd: '快速加入样衣袋',
-      addedToBag: '已加入样衣购物袋',
+      quickAdd: '快速加入购物袋',
+      addedToBag: '已加入购物袋',
       moqLabel: '起订量',
       footerAbout: '始于 2002 年，专注内衣与贴身服饰研发及 OEM/ODM 制造，布局厦门、湖南与孟加拉三大厂区。',
       footerCatalog: '产品目录',
       footerCompany: '公司与制造',
       footerService: '买家服务',
-      footerAboutUs: '关于华翼轻纺',
+      footerAboutUs: '关于 CHIC WINGS',
       footerFactories: '三大生产基地',
       footerCerts: '国际资质证书',
       footerSourcing: '采购与打样指南',
       footerAccount: '会员登录 / 账户',
-      footerCart: '样衣购物袋',
+      footerCart: '购物袋',
       footerCheckout: '结算与支付',
-      footerRights: 'XiaMen Chic Wings Innovation Co.ltd 版权所有'
+      footerRights: 'CHIC WINGS 版权所有'
     }
   };
 
@@ -582,7 +582,7 @@
               <div style="margin-top:18px;display:grid;gap:6px;font-size:13.5px">
                 <a href="mailto:zoe.chen@chic-wings.com">zoe.chen@chic-wings.com</a>
                 <a href="https://wa.me/8613774668116" target="_blank" rel="noopener">WhatsApp +86 13774668116</a>
-                <a href="https://www.linkedin.com/company/chic-wings-lingerie-fashion-accessories/home/" target="_blank" rel="noopener">LinkedIn · Chic Wings Intimate</a>
+                <a href="https://www.linkedin.com/company/chic-wings-lingerie-fashion-accessories/home/" target="_blank" rel="noopener">LinkedIn · CHIC WINGS</a>
               </div>
             </div>
             <div class="footer-col">
@@ -624,7 +624,7 @@
       const wrap = document.createElement('div');
       wrap.innerHTML = `
         <div class="drawer-backdrop" id="cw-backdrop"></div>
-        <aside class="drawer" id="cw-cart-drawer" aria-label="Sample Bag">
+        <aside class="drawer" id="cw-cart-drawer" aria-label="Bag">
           <div class="drawer-head">
             <h3 id="cw-cart-title">${t('sampleBag')}</h3>
             <button type="button" class="icon-close" data-close-overlay aria-label="Close">×</button>

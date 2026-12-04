@@ -6,11 +6,11 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/jakarta-regular.woff2" crossorigin>
   <script>(function(){try{var q=new URLSearchParams(location.search).get('lang');if(q==='zh'||(!q&&localStorage.getItem('cw_lang_v1')==='zh')){['assets/fonts/zcool-xiaowei.woff2','assets/fonts/noto-sans-sc-site.woff2'].forEach(function(h){var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href=h;document.head.appendChild(l);});}}catch(e){}})();</script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Journal & Insights | CHIC WINGS</title>
+  <title>Blog & Insights | CHIC WINGS</title>
   <link rel="icon" href="assets/brand/favicon.svg">
-  <link rel="stylesheet" href="chantelle.css?v=fast-1">
+  <link rel="stylesheet" href="chantelle.css?v=partners-8">
   <link rel="stylesheet" href="atelier.css?v=fast-1">
-  <script src="site-shell.js?v=fast-1"></script>
+  <script src="site-shell.js?v=brand-name-1"></script>
 </head>
 <body>
 <div id="cw-header"></div>
@@ -19,7 +19,7 @@
 
 <div id="cw-footer"></div>
 
-<script src="site-data.js?v=verified-info-1"></script>
+<script src="site-data.js?v=partners-8"></script>
 <script>
   let activeCat = 'all';
 
@@ -33,12 +33,12 @@
       const post = CW_DATA.blogs.find(b => b.slug === slug) || CW_DATA.blogs[0];
       const title = lang === 'zh' ? post.titleZh : post.titleEn;
       const body = lang === 'zh' ? post.bodyZh : post.bodyEn;
-      document.title = `${title} | CHIC WINGS Journal`;
+    document.title = `${title} | CHIC WINGS Blog`;
       root.innerHTML = `
         <section class="page-hero">
           <nav class="breadcrumb">
             <a href="chantelle.html">${lang === 'zh' ? '首页' : 'Home'}</a><span>/</span>
-            <a href="blog.html">${lang === 'zh' ? '品牌日志' : 'Journal'}</a><span>/</span>
+      <a href="blog.html">${lang === 'zh' ? '品牌日志' : 'Blog'}</a><span>/</span>
             <span>${lang === 'zh' ? post.catZh : post.catEn}</span>
           </nav>
           <div style="max-width:860px">
@@ -54,7 +54,7 @@
             ${body.map(p => `<p>${p}</p>`).join('')}
           </div>
           <div style="margin-top:44px;padding-top:28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px">
-            <a class="btn-secondary" href="blog.html">← ${lang === 'zh' ? '返回日志列表' : 'Back to Journal'}</a>
+        <a class="btn-secondary" href="blog.html">← ${lang === 'zh' ? '返回日志列表' : 'Back to Blog'}</a>
             <a class="btn-primary" href="contact.html">${lang === 'zh' ? '咨询本篇工艺与打样' : 'Discuss This Topic With Our Team'}</a>
           </div>
         </article>
@@ -62,7 +62,7 @@
       return;
     }
 
-    document.title = lang === 'zh' ? '品牌日志 | CHIC WINGS' : 'Journal & Insights | CHIC WINGS';
+    document.title = lang === 'zh' ? '品牌日志 | CHIC WINGS' : 'Blog & Insights | CHIC WINGS';
     const cats = [
       { id: 'all', en: 'All Articles', zh: '全部文章' },
       { id: 'craft', en: 'Materials & Craft', zh: '面料与工艺' },
@@ -76,9 +76,9 @@
       <section class="page-hero">
         <nav class="breadcrumb">
           <a href="chantelle.html">${lang === 'zh' ? '首页' : 'Home'}</a><span>/</span>
-          <span>${lang === 'zh' ? '品牌日志' : 'Journal'}</span>
+            <span>${lang === 'zh' ? '品牌日志' : 'Blog'}</span>
         </nav>
-        <h1>${lang === 'zh' ? '华翼行业洞察与工艺日志' : 'Journal & Manufacturing Insights'}</h1>
+          <h1>${lang === 'zh' ? 'CHIC WINGS 行业洞察与工艺日志' : 'Blog & Manufacturing Insights'}</h1>
         <p>${lang === 'zh' ? '聚焦内衣版型研发、无痕贴合工艺、国际可持续合规及欧美市场趋势。' : 'Notes from our Xiamen and Chattogram workrooms on intimate apparel engineering, sustainable compliance and seasonal market direction.'}</p>
       </section>
       <section class="block">
